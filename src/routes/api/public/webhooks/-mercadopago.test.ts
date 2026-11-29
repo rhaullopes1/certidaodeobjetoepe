@@ -96,13 +96,19 @@ describe("webhook Mercado Pago", () => {
     expect(estado.emissao).toHaveBeenCalledWith("p1");
   });
 
-  it("assinatura inválida é recusada sem consultar a API", async () => {
+  it("assinatura inválida ainda confere o status direto na API", async () => {
+    estado.consulta.mockResolvedValue({ status: "approved", pago: true, referenceId: "COP-TESTE", pagoEm: "2026-10-26T00:00:00Z" });
+    const res = await POST({ request: requisicao("123", false) });
+    expect(res.status).toBe(200);
+    expect(estado.consulta).toHaveBeenCalledWith("123");
+    expect(estado.updates.some((u) => u.patch.status === "pago")).toBe(true);
+  });
+
+  it("assinatura inválida com pagamento pendente não marca como pago", async () => {
     estado.consulta.mockResolvedValue({ status: "pending", pago: false, referenceId: "COP-TESTE" });
     const res = await POST({ request: requisicao("123", false) });
-    expect(res.status).toBe(401);
-    expect(estado.consulta).not.toHaveBeenCalled();
+    expect(res.status).toBe(200);
     expect(estado.updates.some((u) => u.patch.status === "pago")).toBe(false);
-    expect(console.error).toHaveBeenCalledWith("Assinatura inválida no webhook do Mercado Pago", expect.anything());
   });
 
   it("falha na consulta à API responde 502 e não altera o pedido", async () => {

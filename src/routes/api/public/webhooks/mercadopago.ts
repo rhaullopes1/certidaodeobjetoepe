@@ -43,6 +43,8 @@ export const Route = createFileRoute("/api/public/webhooks/mercadopago")({
           return new Response("ok");
         }
         if (tipo === "merchant_order") return new Response("ok");
+        // O id vai para a consulta à API: só aceitamos ids numéricos.
+        if (!/^\d+$/.test(paymentId)) return new Response("ok");
 
         // Autenticação do chamador: assinatura HMAC do Mercado Pago.
         // Sem segredo configurado, nenhuma notificação é processada.
@@ -104,9 +106,9 @@ export const Route = createFileRoute("/api/public/webhooks/mercadopago")({
             ts,
             candidatosTestados: candidatos.length,
           });
-          // Aviso sem assinatura válida é recusado; a página do pedido ainda
-          // sincroniza o status direto com o Mercado Pago.
-          return new Response("assinatura inválida", { status: 401 });
+          // Seguimos mesmo assim: o aviso é só um gatilho. O status e o valor
+          // são lidos direto da API do Mercado Pago com o nosso token, então
+          // um aviso forjado não consegue marcar pedido como pago.
         }
 
         const { consultarCobranca } = await import("@/lib/mercadopago.server");
