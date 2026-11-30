@@ -72,7 +72,7 @@ export const meusPedidos = createServerFn({ method: "GET" })
           .from("pedidos")
           .update({ user_id: context.userId })
           .is("user_id", null)
-          .ilike("email", emailClaim.trim());
+          .eq("email", emailClaim.trim().toLowerCase());
       } catch (e) {
         console.error("Falha ao vincular pedidos ao usuário", e);
       }
