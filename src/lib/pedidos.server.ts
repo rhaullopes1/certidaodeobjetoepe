@@ -318,7 +318,7 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
           const { criarCobrancaPix } = await import("./mercadopago.server");
           const c = await criarCobrancaPix({
             protocolo: registro.protocolo,
-            nomeCliente: registro.nome_parte,
+            nomeCliente: registro.nome_parte ?? "",
             email,
             cpf: registro.cpf,
             whatsapp: registro.whatsapp,
