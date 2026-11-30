@@ -122,7 +122,7 @@ function SobrePage() {
             serviço é a obtenção do documento oficial junto ao Judiciário.
           </p>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-            Pagamentos processados por BR BROKERS, CNPJ 29.125.265/0001-06, Balneário Camboriú (SC).
+            Pagamentos processados via Mercado Pago em nome de 61.234.511 NEUZA FERNANDES, CNPJ 61.234.511/0001-62, Balneário Camboriú (SC).
           </p>
 
           <h2 className="mt-12 font-display text-xl font-bold sm:text-2xl">Fale com a gente</h2>

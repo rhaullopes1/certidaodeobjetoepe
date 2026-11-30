@@ -310,9 +310,28 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
       });
       // Uma nova tentativa antes de desistir: este e-mail é o único registro do pedido.
       await enviarEquipe().catch(() => enviarEquipe());
-      // Encaminha o cliente ao pagamento com o Pix fixo (confirmação manual pela equipe).
+      // Tenta o Pix dinâmico do Mercado Pago (cai na conta MP); sem ele, Pix fixo no CNPJ da mesma conta.
+      let pixMp: { pix_codigo: string; pix_qrcode_url: string | null; pix_expira_em: string | null } | null = null;
+      try {
+        const { mercadoPagoPixHabilitado } = await import("./pagamentos.server");
+        if (mercadoPagoPixHabilitado()) {
+          const { criarCobrancaPix } = await import("./mercadopago.server");
+          const c = await criarCobrancaPix({
+            protocolo: registro.protocolo,
+            nomeCliente: registro.nome_parte,
+            email,
+            cpf: registro.cpf,
+            whatsapp: registro.whatsapp,
+            valorCentavos,
+          });
+          pixMp = { pix_codigo: c.codigo, pix_qrcode_url: c.qrCodeUrl, pix_expira_em: c.expiraEm };
+        }
+      } catch (e) {
+        console.error("Contingência: Pix Mercado Pago indisponível, usando Pix fixo", e);
+      }
       const resumoContingencia = montar({
         ...registro,
+        ...(pixMp ?? {}),
         status: "aguardando_pagamento",
         created_at: new Date().toISOString(),
       } as unknown as Parameters<typeof montar>[0]);

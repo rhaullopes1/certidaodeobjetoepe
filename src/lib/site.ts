@@ -25,8 +25,9 @@ export const formatarBRL = (centavos: number) =>
   (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 export const PIX = {
-  chave: "29125265000106",
-  nome: "RHAUL LEONARDO LOPES IMOB",
+  // CNPJ da conta Mercado Pago (61.234.511/0001-62) — o Pix fixo cai na mesma conta.
+  chave: "61234511000162",
+  nome: "61234511 NEUZA FERNANDES",
   cidade: "BALNEARIO CAMBORIU",
 };
 
