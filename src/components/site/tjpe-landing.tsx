@@ -2,14 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { LinksRelacionados } from "@/components/site/links-relacionados";
 import {
   Scale,
-  Phone,
   MapPin,
   CheckCircle2,
   Clock,
   Landmark,
   FileText,
 } from "lucide-react";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import { AlternativasContato } from "@/components/site/alternativas-contato";
 import { UserMenu } from "@/components/user-menu";
 
@@ -181,13 +179,6 @@ export function TjpeLanding() {
                 Solicitar certidão do TJPE
               </Link>
               
-              <a
-                href={PHONE_TEL}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold hover:bg-secondary"
-              >
-                <Phone className="h-4 w-4 text-gold" />
-                {PHONE_DISPLAY}
-              </a>
             </div>
             <AlternativasContato className="mt-4" />
           </div>

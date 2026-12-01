@@ -57,7 +57,7 @@ const FAQ_COMUM = [
   },
   {
     q: "E se eu não souber o número do processo?",
-    a: "Fale com a nossa equipe pelo WhatsApp ou pelo telefone antes de pedir. Com o nome completo e o CPF conseguimos orientar como localizar o número correto.",
+    a: "Fale com a nossa equipe pelo e-mail contato@certidaodeobjetoepe.org antes de pedir. Com o nome completo e o CPF conseguimos orientar como localizar o número correto.",
   },
 ];
 

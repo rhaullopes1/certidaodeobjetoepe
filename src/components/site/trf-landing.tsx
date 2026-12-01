@@ -1,13 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import {
   Scale,
-  Phone,
   Landmark,
   CheckCircle2,
   Clock,
   FileText,
 } from "lucide-react";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
 import { AlternativasContato } from "@/components/site/alternativas-contato";
 import { UserMenu } from "@/components/user-menu";
 import { faqTrf, type TrfSeo } from "@/lib/trf-seo";
@@ -125,13 +123,6 @@ export function TrfLanding({ trf: t }: { trf: TrfSeo }) {
                 Solicitar certidão do {t.sigla}
               </Link>
               
-              <a
-                href={PHONE_TEL}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold hover:bg-secondary"
-              >
-                <Phone className="h-4 w-4 text-gold" />
-                {PHONE_DISPLAY}
-              </a>
             </div>
             <AlternativasContato className="mt-4" />
           </div>

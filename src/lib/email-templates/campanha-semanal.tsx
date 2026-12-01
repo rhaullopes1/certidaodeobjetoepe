@@ -38,7 +38,7 @@ const Email = ({ assunto, corpo, pixelUrl, ctaUrl, ctaTexto }: Props) => {
               {ctaTexto || 'Solicitar certidão'}
             </Link>
           ) : null}
-          <Text style={footer}>Atendimento 0800 000 4604 — certidaodeobjetoepe.org</Text>
+          <Text style={footer}>Atendimento: contato@certidaodeobjetoepe.org — certidaodeobjetoepe.org</Text>
           {pixelUrl ? <Img src={pixelUrl} width="1" height="1" alt="" style={pixel} /> : null}
         </Container>
       </Body>

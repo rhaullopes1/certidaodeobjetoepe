@@ -187,13 +187,6 @@ function EstadoPageGenerica() {
                 <FileText className="h-5 w-5" />
                 Solicitar online
               </Link>
-              <a
-                href={PHONE_TEL}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold hover:bg-secondary"
-              >
-                <Phone className="h-4 w-4 text-gold" />
-                {PHONE_DISPLAY}
-              </a>
             </div>
             <AlternativasContato className="mt-4" />
           </div>

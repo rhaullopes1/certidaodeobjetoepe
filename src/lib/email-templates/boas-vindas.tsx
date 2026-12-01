@@ -32,7 +32,7 @@ const Email = ({ assunto, corpo }: Props) => {
             Acessar minha conta
           </Button>
           <Text style={footer}>
-            Atendimento 0800 000 4604 — certidaodeobjetoepe.org
+            Atendimento: contato@certidaodeobjetoepe.org — certidaodeobjetoepe.org
           </Text>
         </Container>
       </Body>

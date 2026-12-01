@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LinksRelacionados } from "@/components/site/links-relacionados";
-import { Scale, Phone, MapPin, Landmark, FileText, Info } from "lucide-react";
-import { PHONE_DISPLAY, PHONE_TEL } from "@/lib/site";
+import { Scale, MapPin, Landmark, FileText, Info } from "lucide-react";
 import { AlternativasContato } from "@/components/site/alternativas-contato";
 import { UserMenu } from "@/components/user-menu";
 
@@ -170,13 +169,6 @@ export function TjrjLanding() {
                 Solicitar Certidão do TJRJ
               </Link>
               
-              <a
-                href={PHONE_TEL}
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-semibold hover:bg-secondary"
-              >
-                <Phone className="h-4 w-4 text-gold" />
-                {PHONE_DISPLAY}
-              </a>
             </div>
             <AlternativasContato className="mt-4" />
           </div>
