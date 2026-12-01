@@ -84,8 +84,8 @@ function Historico() {
           <li key={h.atribuicao_id} className="rounded-lg border border-border bg-card p-4 text-sm sm:p-5">
             <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-2">
               <div className="min-w-0">
-                <p className="truncate font-mono font-bold">{h.protocolo}</p>
-                <p className="truncate">{h.numero_processo}</p>
+                <p className="truncate font-mono font-bold">{h.protocolo ?? "Pedido devolvido"}</p>
+                <p className="truncate">{h.numero_processo ?? "Detalhes ocultos após a devolução"}</p>
                 <p className="truncate text-muted-foreground">
                   {[h.tribunal_sigla, h.comarca_processo].filter(Boolean).join(" · ") || "Tribunal não identificado"}
                 </p>
