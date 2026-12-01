@@ -7,9 +7,9 @@ export const TIKTOK_PROFILE = "https://www.tiktok.com/@certidodeobjetoepe";
 
 /** Tabela de preços por quantidade de certidões (em centavos). */
 export const TABELA_PRECOS: Record<number, number> = {
-  1: 24700,
-  2: 39700,
-  3: 54700,
+  1: 14780,
+  2: 23756,
+  3: 32731,
 };
 
 export const QUANTIDADE_MAXIMA = 3;
