@@ -37,8 +37,6 @@ export const PIX_DINAMICO = {
   cidade: "BALNEARIO CAMBORIU",
 };
 
-export const PHONE_DISPLAY = "0800 000 4604";
-export const PHONE_TEL = "tel:+558000004604";
 export const EMAIL_CONTATO = "contato@certidaodeobjetoepe.org";
 
 /** Dados cadastrais da empresa responsável (Decreto 7.962/2013). */

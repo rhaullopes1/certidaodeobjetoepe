@@ -15,12 +15,11 @@ import {
   User,
   Mail,
   ChevronDown,
-  Phone,
   Star,
 } from "lucide-react";
 import heroImage from "@/assets/hero-certidao.jpg";
 import logoAsset from "@/assets/logo-certidao.png.asset.json";
-import { ESTADOS, FAQ, PHONE_DISPLAY, PHONE_TEL, EMAIL_CONTATO, EMPRESA, YOUTUBE_CHANNEL, INSTAGRAM_PROFILE, FACEBOOK_PAGE, GOOGLE_PROFILE, TIKTOK_PROFILE } from "@/lib/site";
+import { ESTADOS, FAQ, EMAIL_CONTATO, EMPRESA, YOUTUBE_CHANNEL, INSTAGRAM_PROFILE, FACEBOOK_PAGE, GOOGLE_PROFILE, TIKTOK_PROFILE } from "@/lib/site";
 import { AlternativasContato } from "@/components/site/alternativas-contato";
 import { SiteHeader } from "@/components/site/site-header";
 import { registrarLead } from "@/lib/leads.functions";
@@ -471,13 +470,6 @@ function Formulario() {
               ),
             )}
           </div>
-          <a
-            href={PHONE_TEL}
-            className="mt-8 inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-semibold transition-colors hover:bg-secondary"
-          >
-            <Phone className="h-4 w-4 text-accent" />
-            {PHONE_DISPLAY}
-          </a>
         </div>
 
         <div className="card-premium p-6 sm:p-8">
@@ -623,15 +615,6 @@ function Footer() {
             Contato
           </h3>
           <a
-            href={PHONE_TEL}
-            className="mt-4 flex items-center gap-2 text-sm font-semibold text-primary-foreground/85 hover:text-primary-foreground"
-          >
-            <Phone className="h-4 w-4 text-gold" />
-            {PHONE_DISPLAY}
-          </a>
-          
-          <AlternativasContato tom="escuro" className="mt-3" />
-          <a
             href={YOUTUBE_CHANNEL}
             target="_blank"
             rel="noopener noreferrer"
@@ -739,8 +722,7 @@ function Footer() {
           <span className="text-primary-foreground/80">Sede:</span> {EMPRESA.endereco}
         </p>
         <p className="mt-2">
-          <span className="text-primary-foreground/80">Atendimento:</span> {PHONE_DISPLAY} ·{" "}
-          {EMAIL_CONTATO}
+          <span className="text-primary-foreground/80">Atendimento:</span> {EMAIL_CONTATO}
         </p>
         <p className="mt-2">
           © {new Date().getFullYear()} Certidão Objeto e Pé. Todos os direitos

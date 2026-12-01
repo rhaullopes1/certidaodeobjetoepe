@@ -6,8 +6,6 @@ import {
   EMPRESA,
   GOOGLE_PROFILE,
   INSTAGRAM_PROFILE,
-  PHONE_DISPLAY,
-  PHONE_TEL,
   TIKTOK_PROFILE,
   YOUTUBE_CHANNEL,
 } from "@/lib/site";
@@ -70,10 +68,6 @@ export function PageShell({ children }: { children: ReactNode }) {
           </p>
           <p className="mt-2">
             <span className="text-primary-foreground/80">Atendimento:</span>{" "}
-            <a href={PHONE_TEL} className="hover:text-primary-foreground">
-              {PHONE_DISPLAY}
-            </a>{" "}
-            ·{" "}
             <a href={`mailto:${EMAIL_CONTATO}`} className="hover:text-primary-foreground">
               {EMAIL_CONTATO}
             </a>

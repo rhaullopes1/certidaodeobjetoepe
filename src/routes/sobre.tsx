@@ -5,8 +5,6 @@ import {
   EMAIL_CONTATO,
   FACEBOOK_PAGE,
   INSTAGRAM_PROFILE,
-  PHONE_DISPLAY,
-  PHONE_TEL,
   YOUTUBE_CHANNEL,
 } from "@/lib/site";
 
@@ -127,12 +125,6 @@ function SobrePage() {
 
           <h2 className="mt-12 font-display text-xl font-bold sm:text-2xl">Fale com a gente</h2>
           <ul className="mt-4 space-y-2 text-base text-muted-foreground">
-            <li>
-              Telefone:{" "}
-              <a href={PHONE_TEL} className="font-semibold text-foreground hover:underline">
-                {PHONE_DISPLAY}
-              </a>
-            </li>
             <li>
               E-mail:{" "}
               <a

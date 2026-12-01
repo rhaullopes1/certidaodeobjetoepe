@@ -444,7 +444,7 @@ function Solicitar() {
               Concluir pelo e-mail
             </a>
             <p className="mt-3 text-sm text-muted-foreground">
-              Ou pelo e-mail contato@certidaodeobjetoepe.org · telefone 0800 000 4604
+              Ou pelo e-mail contato@certidaodeobjetoepe.org
             </p>
           </div>
         </div>

@@ -1,11 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, CheckCircle2, ShieldCheck, Scale } from "lucide-react";
-import {
-  PRAZO_EMISSAO,
-  EMAIL_CONTATO,
-  PHONE_DISPLAY,
-  PHONE_TEL,
-} from "@/lib/site";
+import { PRAZO_EMISSAO, EMAIL_CONTATO } from "@/lib/site";
 
 export const Route = createFileRoute("/garantia")({
   component: Garantia,
@@ -120,17 +115,11 @@ function Garantia() {
         <section className="mt-10 rounded-2xl bg-secondary p-6">
           <h2 className="font-display text-xl font-bold">Dúvidas sobre o seu pedido</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Fale com a gente pelo telefone {PHONE_DISPLAY} ou pelo e-mail{" "}
-            {EMAIL_CONTATO}, informando o seu número de acompanhamento.
+            Fale com a gente pelo e-mail {EMAIL_CONTATO}, informando o seu número de
+            acompanhamento.
           </p>
           <div className="mt-5 flex flex-wrap gap-3">
             
-            <a
-              href={PHONE_TEL}
-              className="inline-flex items-center justify-center rounded-full border border-input bg-card px-5 py-3 text-sm font-bold transition-colors hover:bg-secondary"
-            >
-              Ligar {PHONE_DISPLAY}
-            </a>
             <Link
               to="/solicitar"
               className="inline-flex items-center justify-center rounded-full border border-input bg-card px-5 py-3 text-sm font-bold transition-colors hover:bg-secondary"

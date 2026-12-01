@@ -2,17 +2,12 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { LinksRelacionados } from "@/components/site/links-relacionados";
 import {
   Scale,
-  Phone,
   MapPin,
   CheckCircle2,
   Clock,
   Landmark,
   FileText,
 } from "lucide-react";
-import {
-  PHONE_DISPLAY,
-  PHONE_TEL,
-} from "@/lib/site";
 import { ESTADOS_SEO, estadoPorSlug, faqEstado, sistemaDoEstado } from "@/lib/estados-seo";
 import { detalheEstado } from "@/lib/estados-detalhes";
 import { UserMenu } from "@/components/user-menu";
