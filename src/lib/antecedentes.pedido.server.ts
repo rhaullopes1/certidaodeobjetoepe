@@ -1,6 +1,5 @@
 import { PRECO_ANTECEDENTES_CENTAVOS, EMAIL_CONTATO } from "./site";
 import { soDigitos } from "./pedidos.schema";
-import { usuarioOpcionalDaRequisicao } from "./pedidos.server";
 import { TIPO_ANTECEDENTES, processarEmissaoAntecedentes } from "./antecedentes.server";
 import type { AntecedentesPedidoInput } from "./antecedentes.schema";
 import type { AntecedentesPedidoResumo } from "./antecedentes.functions";
@@ -23,6 +22,7 @@ function novoProtocolo() {
 
 export async function criarPedidoAntecedentesNoBanco(
   data: AntecedentesPedidoInput,
+  userId: string,
 ): Promise<AntecedentesPedidoResumo> {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
@@ -94,7 +94,7 @@ export async function criarPedidoAntecedentesNoBanco(
     ant_nome_mae: data.nomeMae ? data.nomeMae.trim() : null,
     ant_nome_pai: data.nomePai ? data.nomePai.trim() : null,
     ant_uf_nascimento: data.ufNascimento,
-    user_id: await usuarioOpcionalDaRequisicao(),
+    user_id: userId,
   };
 
   const { data: row, error } = await supabaseAdmin
