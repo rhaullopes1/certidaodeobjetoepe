@@ -287,6 +287,9 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
 
   if (error || !row) {
     console.error("Falha ao criar pedido", error);
+    // Banco reserva: guarda o pedido completo antes de qualquer outra tentativa (nunca bloqueia).
+    const { salvarNaReserva } = await import("./reserva.server");
+    await salvarNaReserva("certidao", { ...registro, valor_formatado: formatarBRL(valorCentavos) }, error);
     // Contingência: banco indisponível — envia os dados completos à equipe por e-mail.
     try {
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
