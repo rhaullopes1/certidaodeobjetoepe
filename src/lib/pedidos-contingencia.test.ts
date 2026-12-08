@@ -27,6 +27,8 @@ vi.mock("@/integrations/supabase/client.server", () => ({
 }));
 vi.mock("./cnj.functions", () => ({ decodificarPartes: vi.fn().mockResolvedValue(null) }));
 vi.mock("@/lib/email-templates/send-email", () => ({ sendTemplateEmail }));
+const { salvarNaReserva } = vi.hoisted(() => ({ salvarNaReserva: vi.fn().mockResolvedValue(false) }));
+vi.mock("./reserva.server", () => ({ salvarNaReserva }));
 
 import { criarPedidoNoBanco } from "./pedidos.server";
 
@@ -62,5 +64,27 @@ describe("destino do e-mail de contingência", () => {
     } finally {
       log.mockRestore();
     }
+  });
+});
+describe("contingência com o banco reserva", () => {
+  const certidao = { numeroProcesso: "0001234-56.2024.8.26.0100", nomeParte: "Cliente Ficticio", cpf: "52998224725" };
+  const pedido = () => criarPedidoNoBanco({ ...certidao, certidoes: [certidao], quantidade: 1, valorTotalCentavos: precoCentavos(1), email: "simulacao@example.com", whatsapp: "11999999999", finalidade: "outro" });
+
+  it("segue com o pedido quando o e-mail falha mas o banco reserva gravou", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      salvarNaReserva.mockResolvedValueOnce(true);
+      sendTemplateEmail.mockRejectedValue(new Error("email down"));
+      await expect(pedido()).resolves.toMatchObject({ contingencia: true });
+    } finally { sendTemplateEmail.mockResolvedValue(undefined); log.mockRestore(); }
+  });
+
+  it("recusa o pedido quando o e-mail e o banco reserva falham", async () => {
+    const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+    try {
+      salvarNaReserva.mockResolvedValueOnce(false);
+      sendTemplateEmail.mockRejectedValue(new Error("email down"));
+      await expect(pedido()).rejects.toThrow("Não foi possível registrar seu pedido");
+    } finally { sendTemplateEmail.mockResolvedValue(undefined); log.mockRestore(); }
   });
 });

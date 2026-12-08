@@ -17,7 +17,7 @@ describe("salvarNaReserva", () => {
     const [url, init] = f.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://api.c-2.sa-east-1.aws.neon.tech/sql");
     const body = JSON.parse(String(init.body));
-    expect(body.params).toEqual(["certidao", JSON.stringify({ protocolo: "X1" }), "db down"]);
+    expect(body.params).toEqual(["certidao", JSON.stringify({ protocolo: "X1" }), "db down", "pedido"]);
   });
   it("nunca lança erro quando a reserva também falha", async () => {
     vi.stubEnv("RESERVA_DATABASE_URL", "postgresql://u:p@ep-x.c-2.sa-east-1.aws.neon.tech/neondb");
