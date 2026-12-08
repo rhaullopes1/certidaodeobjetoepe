@@ -289,7 +289,7 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
     console.error("Falha ao criar pedido", error);
     // Banco reserva: guarda o pedido completo antes de qualquer outra tentativa (nunca bloqueia).
     const { salvarNaReserva } = await import("./reserva.server");
-    await salvarNaReserva("certidao", { ...registro, valor_formatado: formatarBRL(valorCentavos) }, error);
+    const salvoNaReserva = await salvarNaReserva("certidao", { ...registro, valor_formatado: formatarBRL(valorCentavos) }, error);
     // Contingência: banco indisponível — envia os dados completos à equipe por e-mail.
     try {
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
@@ -311,8 +311,12 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
           url: "https://certidaodeobjetoepe.org/admin",
         },
       });
-      // Uma nova tentativa antes de desistir: este e-mail é o único registro do pedido.
-      await enviarEquipe().catch(() => enviarEquipe());
+      // Uma nova tentativa antes de desistir. Com o pedido salvo no banco reserva, o e-mail deixa de ser o único
+      // registro: a falha dele não impede o Pix do cliente.
+      await enviarEquipe().catch(() => enviarEquipe()).catch((e) => {
+        if (!salvoNaReserva) throw e;
+        console.error("Contingência: e-mail da equipe falhou, pedido seguro no banco reserva", e);
+      });
       // Tenta o Pix dinâmico do Mercado Pago (cai na conta MP); sem ele, Pix fixo no CNPJ da mesma conta.
       let pixMp: { pix_codigo: string; pix_qrcode_url: string | null; pix_expira_em: string | null } | null = null;
       try {
@@ -338,7 +342,10 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
         status: "aguardando_pagamento",
         created_at: new Date().toISOString(),
       } as unknown as Parameters<typeof montar>[0]);
-      await enviarConfirmacaoPorEmail(resumoContingencia, certidoes);
+      await enviarConfirmacaoPorEmail(resumoContingencia, certidoes).catch((e) => {
+        if (!salvoNaReserva) throw e;
+        console.error("Contingência: e-mail ao cliente falhou, pedido seguro no banco reserva", e);
+      });
       return { ...resumoContingencia, contingencia: true } as PedidoResumo;
     } catch (e) {
       console.error("Falha ao enviar pedido de contingência por e-mail", e);
