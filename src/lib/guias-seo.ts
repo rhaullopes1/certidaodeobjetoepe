@@ -55,7 +55,7 @@ export const GUIAS_SEO: GuiaSeo[] = [
       {
         h2: "E se o número do processo estiver incompleto?",
         paragrafos: [
-          "Se você tem apenas o nome da parte ou um número antigo, ainda é possível localizar o processo. Nesses casos, envie o que você tem por WhatsApp ou e-mail: nossa equipe faz a busca no tribunal correspondente antes de confirmar o pedido.",
+          "Se você tem apenas o nome da parte ou um número antigo, ainda é possível localizar o processo. Nesses casos, envie o que você tem por e-mail: nossa equipe faz a busca no tribunal correspondente antes de confirmar o pedido.",
           "Processos que correm em segredo de justiça só permitem a emissão para as partes ou para advogado constituído nos autos.",
         ],
       },

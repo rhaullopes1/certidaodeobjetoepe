@@ -201,7 +201,7 @@ export function TjspLanding() {
                   "Envie o número do processo, o nome completo e o CPF da parte envolvida.",
                   "Confirmamos o foro, a vara e a situação do processo (e-SAJ ou eproc) e geramos seu protocolo.",
                   "Você paga por Pix com confirmação automática e acompanha o andamento pelo site.",
-                  "A certidão emitida pelo TJSP é enviada em PDF por e-mail e WhatsApp.",
+                  "A certidão emitida pelo TJSP é enviada em PDF por e-mail.",
                 ].map((passo, i) => (
                   <li key={i} className="flex gap-4">
                     <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full surface-navy text-sm font-bold">

@@ -9,17 +9,17 @@ export const MODELOS_SMS: Record<EtapaSms, { titulo: string; texto: string }> = 
   1: {
     titulo: "Etapa 1 — Dúvidas / plantão",
     texto:
-      "[Certidao Objeto e Pe] {{nome}}, seu pedido {{protocolo}} aguarda confirmacao. Duvidas? Fale no WhatsApp pelo link: {{link}}",
+      "[Certidao Objeto e Pe] {{nome}}, seu pedido {{protocolo}} aguarda confirmacao. Veja e pague pelo link: {{link}}",
   },
   2: {
     titulo: "Etapa 2 — Condição especial",
     texto:
-      "[Certidao Objeto e Pe] {{nome}}, liberamos condicao especial no pedido {{protocolo}}. Chame nosso plantao no WhatsApp: {{link}}",
+      "[Certidao Objeto e Pe] {{nome}}, liberamos condicao especial no pedido {{protocolo}}. Veja pelo link: {{link}}",
   },
   3: {
     titulo: "Etapa 3 — Último aviso",
     texto:
-      "[Certidao Objeto e Pe] Ultimo aviso: o pedido {{protocolo}} sai do lote hoje. Fale com a equipe no WhatsApp: {{link}}",
+      "[Certidao Objeto e Pe] Ultimo aviso: o pedido {{protocolo}} sai do lote hoje. Conclua pelo link: {{link}}",
   },
 };
 

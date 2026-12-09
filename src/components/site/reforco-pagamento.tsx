@@ -61,7 +61,7 @@ export function SelosPagamento({ className = "" }: { className?: string }) {
       Icone: ShieldCheck,
       titulo: "Acompanhamento pelo protocolo",
       texto:
-        "Você acompanha cada etapa pelo número do protocolo e recebe avisos por e-mail e WhatsApp.",
+        "Você acompanha cada etapa pelo número do protocolo e recebe avisos por e-mail.",
     },
   ];
 

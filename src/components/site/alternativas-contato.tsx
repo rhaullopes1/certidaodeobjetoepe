@@ -1,4 +1,4 @@
-import { EMAIL_CONTATO } from "@/lib/site";
+import { EMAIL_CONTATO, PRAZO_RESPOSTA } from "@/lib/site";
 
 /**
  * Canais públicos de atendimento: e-mail.
@@ -21,7 +21,7 @@ export function AlternativasContato({
       <a href={`mailto:${EMAIL_CONTATO}`} className={link}>
         {EMAIL_CONTATO}
       </a>
-      .
+      . {PRAZO_RESPOSTA}
     </p>
   );
 }

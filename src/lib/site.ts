@@ -1,4 +1,4 @@
-export const WHATSAPP_NUMBER = "558000004604";
+/** WhatsApp da empresa desativado: atendimento só por e-mail (EMAIL_CONTATO). */
 export const YOUTUBE_CHANNEL = "https://youtube.com/@certidaodeobjetoepe";
 export const INSTAGRAM_PROFILE = "https://www.instagram.com/certidaodeobjetoe";
 export const FACEBOOK_PAGE = "https://www.facebook.com/certidaoobjetoepe";
@@ -48,8 +48,12 @@ export const EMPRESA = {
   endereco: "Rua 1401, nº 200, Centro — Balneário Camboriú/SC — CEP 88330-798",
 };
 
-export const whatsappLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+/** Atendimento por e-mail (o WhatsApp da empresa está desativado). Prazo exibido ao cliente. */
+export const PRAZO_RESPOSTA = "Respondemos em até 2 horas úteis.";
+export const emailLink = (assunto: string, mensagem = "") =>
+  `mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent(assunto)}${mensagem ? `&body=${encodeURIComponent(mensagem)}` : ""}`;
+/** Mantido por compatibilidade: agora abre um e-mail para a equipe, não o WhatsApp. */
+export const whatsappLink = (message: string) => emailLink("Atendimento — Certidão de Objeto e Pé", message);
 
 export const STATUS_PEDIDO: Record<
   string,
@@ -87,7 +91,7 @@ export const STATUS_PEDIDO: Record<
   },
   cancelado: {
     label: "Pedido cancelado",
-    descricao: "Este pedido foi cancelado. Fale conosco pelo WhatsApp se precisar retomar.",
+    descricao: "Este pedido foi cancelado. Fale conosco pelo e-mail contato@certidaodeobjetoepe.org se precisar retomar.",
     tom: "cancelado",
   },
   expirado: {
@@ -137,7 +141,7 @@ export const FAQ = [
   },
   {
     q: "Posso solicitar online?",
-    a: "Sim. Todo o atendimento é digital: você envia os dados pelo formulário ou WhatsApp e recebe o documento em formato digital.",
+    a: "Sim. Todo o atendimento é digital: você envia os dados pelo formulário e recebe o documento em formato digital.",
   },
   {
     q: "Quais informações aparecem na certidão?",
