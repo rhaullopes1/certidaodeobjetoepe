@@ -307,7 +307,7 @@ const etapas = [
   },
   {
     title: "Você recebe o documento digital",
-    text: "A certidão é enviada em PDF pelo WhatsApp ou e-mail, pronta para apresentação.",
+    text: "A certidão é enviada em PDF por e-mail, pronta para apresentação.",
   },
 ];
 

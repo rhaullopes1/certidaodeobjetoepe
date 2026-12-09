@@ -184,7 +184,7 @@ function headComercial() {
               contactPoint: [
                 {
                   "@type": "ContactPoint",
-                  telephone: "+55-800-000-4604",
+                  email: "contato@certidaodeobjetoepe.org",
                   contactType: "customer service",
                   availableLanguage: ["Portuguese"],
                   areaServed: "BR",

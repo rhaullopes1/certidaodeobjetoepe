@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { SiteHeader } from "@/components/site/site-header";
 import {
   EMAIL_CONTATO,
+  PRAZO_RESPOSTA,
   EMPRESA,
   GOOGLE_PROFILE,
   INSTAGRAM_PROFILE,
@@ -70,7 +71,8 @@ export function PageShell({ children }: { children: ReactNode }) {
             <span className="text-primary-foreground/80">Atendimento:</span>{" "}
             <a href={`mailto:${EMAIL_CONTATO}`} className="hover:text-primary-foreground">
               {EMAIL_CONTATO}
-            </a>
+            </a>{" "}
+            <span className="text-primary-foreground/60">· {PRAZO_RESPOSTA}</span>
           </p>
           <p className="mt-3 text-primary-foreground/50">
             Empresa privada de assessoria documental, sem vínculo com órgãos públicos. Informações

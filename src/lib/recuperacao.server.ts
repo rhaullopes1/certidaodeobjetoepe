@@ -1,4 +1,4 @@
-import { PIX, formatarBRL, DIAS_PARA_EXPIRAR, WHATSAPP_NUMBER } from "./site";
+import { PIX, formatarBRL, DIAS_PARA_EXPIRAR, emailLink } from "./site";
 import { etapaDevida, pedidoEncerrado, STATUS_ANTERIOR, ESPERA_MS } from "./recuperacao-regras";
 import { gerarPixCopiaECola } from "./pix";
 
@@ -212,10 +212,9 @@ async function configEtapa(etapa: Etapa) {
   return data;
 }
 
-/** Link INBOUND: abre conversa do cliente com nossa central, já com o protocolo. */
+/** Link INBOUND: abre um e-mail do cliente para nossa central, já com o protocolo (o WhatsApp da empresa está desativado). */
 export function linkWhatsappSuporte(protocolo: string) {
-  const msg = `Olá! Preciso de ajuda para concluir o pagamento do meu pedido ${protocolo}.`;
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  return emailLink(`Pedido ${protocolo} — ajuda com o pagamento`, `Olá! Preciso de ajuda para concluir o pagamento do meu pedido ${protocolo}.`);
 }
 
 function blocoOferta(p: { oferta_expira_em: string | null; valor_original_centavos: number | null; valor_centavos: number } | null) {

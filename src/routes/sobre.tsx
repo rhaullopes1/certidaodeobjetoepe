@@ -44,7 +44,6 @@ export const Route = createFileRoute("/sobre")({
           logo: `${SITE}/favicon-192.png`,
           image: `${SITE}/og-certidao.jpg`,
           email: EMAIL_CONTATO,
-          telephone: "+55 800 000 4604",
           areaServed: "BR",
           address: {
             "@type": "PostalAddress",
@@ -57,7 +56,6 @@ export const Route = createFileRoute("/sobre")({
             {
               "@type": "ContactPoint",
               contactType: "customer service",
-              telephone: "+55 800 000 4604",
               email: EMAIL_CONTATO,
               availableLanguage: ["Portuguese"],
               areaServed: "BR",

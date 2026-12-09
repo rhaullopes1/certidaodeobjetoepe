@@ -54,7 +54,7 @@ export const ESTADOS_SEO: EstadoSeo[] = [
     cidades: ["Salvador", "Feira de Santana", "Vitória da Conquista", "Camaçari", "Itabuna", "Juazeiro", "Ilhéus", "Lauro de Freitas"],
     prazo: "1 a 5 dias úteis, conforme a comarca e o tribunal emissor",
     intro:
-      "Peça sua Certidão de Objeto e Pé de processos do TJBA, da Justiça Federal da 1ª Região e do TRT da 5ª Região com acompanhamento por WhatsApp.",
+      "Peça sua Certidão de Objeto e Pé de processos do TJBA, da Justiça Federal da 1ª Região e do TRT da 5ª Região com acompanhamento por e-mail.",
     contexto:
       "Comarcas do interior da Bahia frequentemente exigem protocolo presencial ou pedido por sistema próprio. Fazemos esse trâmite por você e entregamos o documento em formato digital.",
   },
@@ -154,7 +154,7 @@ export const ESTADOS_SEO: EstadoSeo[] = [
     intro:
       "Certidão de Objeto e Pé de processos do TJSC, da Justiça Federal da 4ª Região e do TRT da 12ª Região.",
     contexto:
-      "Atendemos empresas e pessoas físicas em todo o estado, com envio do documento digital por e-mail e WhatsApp.",
+      "Atendemos empresas e pessoas físicas em todo o estado, com envio do documento digital por e-mail.",
   },
   {
     slug: "mt",
@@ -413,7 +413,7 @@ function faqEstadoBase(e: EstadoSeo): { q: string; a: string }[] {
   return [
     {
       q: `Como solicitar a Certidão de Objeto e Pé em ${e.nome}?`,
-      a: `O pedido é 100% online: informe o número do processo, o nome completo e o CPF da parte envolvida em nosso formulário. Nossa equipe protocola o requerimento no ${e.tribunalNome} (${e.tribunal}) e acompanha até a emissão, com avisos por WhatsApp.`,
+      a: `O pedido é 100% online: informe o número do processo, o nome completo e o CPF da parte envolvida em nosso formulário. Nossa equipe protocola o requerimento no ${e.tribunalNome} (${e.tribunal}) e acompanha até a emissão, com avisos por e-mail.`,
     },
     {
       q: `Quanto tempo demora a certidão no ${e.tribunal}?`,
@@ -437,7 +437,7 @@ function faqEstadoBase(e: EstadoSeo): { q: string; a: string }[] {
     },
     {
       q: `Como recebo a certidão em ${e.nome}?`,
-      a: `A certidão é entregue em formato digital (PDF) por e-mail e WhatsApp assim que o tribunal disponibiliza o documento, e também fica disponível na página do seu pedido pelo número de protocolo.`,
+      a: `A certidão é entregue em formato digital (PDF) por e-mail assim que o tribunal disponibiliza o documento, e também fica disponível na página do seu pedido pelo número de protocolo.`,
     },
   ];
 }

@@ -41,7 +41,7 @@ const Email = ({ assunto, corpo, titulo, ctaUrl, ctaLabel, whatsappUrl }: Props)
             <Text style={text}>
               Ficou com alguma dúvida?{' '}
               <Link href={whatsappUrl} style={linkWa}>
-                Fale com nossa equipe no WhatsApp
+                Fale com nossa equipe por e-mail (respondemos em até 2 horas úteis)
               </Link>
             </Text>
           ) : null}
