@@ -12,7 +12,7 @@ import {
   FileText,
   Download,
 } from "lucide-react";
-import { consultarPedido, regerarCobranca } from "@/lib/pedidos.functions";
+import { consultarPedido, regerarCobranca, consultarStatusReserva } from "@/lib/pedidos.functions";
 import {
   
   PIX,
@@ -62,6 +62,7 @@ function Linha({ label, valor }: { label: string; valor: string }) {
 function PedidoPage() {
   const { protocolo } = Route.useParams();
   const buscar = useServerFn(consultarPedido);
+  const buscarReserva = useServerFn(consultarStatusReserva);
   const { data, isPending, isError, isRefetchError, refetch } = useQuery({
     queryKey: ["pedido", protocolo],
     queryFn: async () => {
@@ -76,7 +77,16 @@ function PedidoPage() {
       } catch (e) {
         if (!salvo) throw e;
       }
-      if (salvo) return JSON.parse(salvo) as Awaited<ReturnType<typeof buscar>>;
+      if (salvo) {
+        const local = JSON.parse(salvo) as Awaited<ReturnType<typeof buscar>>;
+        if (local?.email) {
+          try {
+            const remoto = await buscarReserva({ data: { protocolo, email: local.email } });
+            if (remoto?.status === "pago") return { ...local, status: "pago", pagoEm: remoto.pagoEm, confirmacaoAutomatica: true };
+          } catch { /* reserva temporariamente indisponivel: continua pendente */ }
+        }
+        return local;
+      }
       return null;
     },
     refetchInterval: (query) =>
