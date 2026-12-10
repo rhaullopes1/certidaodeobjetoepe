@@ -1,0 +1,19 @@
+name: Recuperação (banco reserva)
+
+# Roda fora da Lovable Cloud: continua funcionando com o banco principal pausado.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+jobs:
+  disparar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chamar rotina de recuperação
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          test -n "$CRON_SECRET" || { echo "Configure o segredo CRON_SECRET no GitHub"; exit 1; }
+          curl -fsS -X POST -H "Authorization: Bearer $CRON_SECRET" \
+            https://certidaodeobjetoepe.org/api/public/cron/recuperacao-reserva
