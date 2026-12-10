@@ -201,3 +201,16 @@ export async function criarCheckoutCartao(pedido: {
   }
   return { preferenceId: pref.id, checkoutUrl: pref.init_point, expiraEm };
 }
+
+/** Pesquisa por protocolo sem criar ou alterar pagamentos. */
+export async function buscarPagamentosAprovados(protocolo: string): Promise<string[]> {
+  const params = new URLSearchParams({ external_reference: protocolo, status: "approved", sort: "date_created", criteria: "desc", limit: "10" });
+  const res = await fetch(`${API_BASE}/v1/payments/search?${params}`, {
+    headers: { Authorization: `Bearer ${token()}`, Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!res.ok) throw new Error("Mercado Pago: busca indisponivel");
+  const body = await res.json() as { results?: MPPayment[] };
+  if (!Array.isArray(body.results)) throw new Error("Mercado Pago: busca invalida");
+  return [...new Set(body.results.filter(p => p.status === "approved" && p.external_reference === protocolo && /^\d+$/.test(String(p.id))).map(p => String(p.id)))];
+}
