@@ -214,3 +214,13 @@ export async function buscarPagamentosAprovados(protocolo: string): Promise<stri
   if (!Array.isArray(body.results)) throw new Error("Mercado Pago: busca invalida");
   return [...new Set(body.results.filter(p => p.status === "approved" && p.external_reference === protocolo && /^\d+$/.test(String(p.id))).map(p => String(p.id)))];
 }
+
+export type CobrancaRecuperacao = { id:string; status:string; referenceId:string|null; valorCentavos:number|null; moeda:string|null; metodo:string|null; expiraEm:string|null; ticketUrl:string|null; pagoEm:string|null };
+export async function buscarCobrancasRecuperacao(protocolo:string):Promise<CobrancaRecuperacao[]> {
+ const params=new URLSearchParams({external_reference:protocolo,limit:"50"});
+ const res=await fetch(`${API_BASE}/v1/payments/search?${params}`,{headers:{Authorization:`Bearer ${token()}`,Accept:"application/json"},signal:AbortSignal.timeout(8000)});
+ if(!res.ok) throw new Error("MP consulta indisponivel");
+ const body=await res.json() as {results?:Array<MPPayment & {payment_method_id?:string}>;paging?:{total?:number}};
+ if(!Array.isArray(body.results)|| (body.paging?.total??0)>50) throw new Error("MP resposta incompleta");
+ return body.results.map(p=>({id:String(p.id??""),status:p.status??"",referenceId:p.external_reference??null,valorCentavos:typeof p.transaction_amount==="number"?Math.round(p.transaction_amount*100):null,moeda:p.currency_id??null,metodo:p.payment_method_id??null,expiraEm:p.date_of_expiration??null,ticketUrl:p.point_of_interaction?.transaction_data?.ticket_url??null,pagoEm:p.date_approved??null}));
+}

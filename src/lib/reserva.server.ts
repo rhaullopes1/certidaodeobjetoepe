@@ -58,7 +58,7 @@ export async function confirmarPagamentoNaReserva(
   return resultado;
 }
 
-async function consultaRestritaReserva(query: string, params: string[]): Promise<Record<string, unknown>[]> {
+export async function consultaRestritaReserva(query: string, params: string[]): Promise<Record<string, unknown>[]> {
   const url = process.env["RESERVA_DATABASE_URL"];
   if (!url) throw new Error("Reserva nao configurada");
   const host = new URL(url).hostname.replace(/^[^.]+\./, "api.");
