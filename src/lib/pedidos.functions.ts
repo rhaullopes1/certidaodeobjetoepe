@@ -121,3 +121,11 @@ export const meusPedidos = createServerFn({ method: "GET" })
       };
     });
   });
+
+// Somente o status financeiro, sem retornar dados pessoais do pedido.
+export const consultarStatusReserva = createServerFn({ method: "POST" })
+  .validator((data: unknown) => z.object({ protocolo: z.string().trim().min(6).max(100), email: z.string().trim().email().max(255) }).parse(data))
+  .handler(async ({ data }) => {
+    const { consultarStatusNaReserva } = await import("./reserva.server");
+    return consultarStatusNaReserva(data.protocolo, data.email);
+  });
