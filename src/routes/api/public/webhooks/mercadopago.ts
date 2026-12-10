@@ -142,25 +142,61 @@ export const Route = createFileRoute("/api/public/webhooks/mercadopago")({
 
         // Localiza o pedido: primeiro pelo protocolo (external_reference),
         // depois pelo ID do pagamento já gravado.
+        let falhaBancoPrincipal = false;
         const buscarPedido = async () => {
           if (situacao.referenceId) {
-            const { data } = await supabaseAdmin
+            const { data, error } = await supabaseAdmin
               .from("pedidos")
               .select("id, protocolo, status")
               .eq("protocolo", situacao.referenceId)
               .maybeSingle();
+            if (error) falhaBancoPrincipal = true;
             if (data) return data;
           }
-          const { data } = await supabaseAdmin
+          const { data, error } = await supabaseAdmin
             .from("pedidos")
             .select("id, protocolo, status")
             .eq("mercadopago_payment_id", paymentId)
             .maybeSingle();
+          if (error) falhaBancoPrincipal = true;
           return data ?? null;
         };
 
-        const pedido = await buscarPedido();
+        let pedido: Awaited<ReturnType<typeof buscarPedido>> = null;
+        try {
+          pedido = await buscarPedido();
+        } catch {
+          falhaBancoPrincipal = true;
+        }
         if (!pedido) {
+          // O aviso por si so nunca confirma pagamento: a consulta acima e autenticada.
+          // Apenas pagamento aprovado com moeda, valor e referencia validos chega ao Neon.
+          if (situacao.pago && situacao.status === "approved" && situacao.referenceId &&
+              situacao.paymentId === paymentId && situacao.moeda === "BRL" &&
+              situacao.valorCentavos != null && Number.isSafeInteger(situacao.valorCentavos) &&
+              situacao.valorCentavos > 0) {
+            try {
+              const { confirmarPagamentoNaReserva } = await import("@/lib/reserva.server");
+              const resultado = await confirmarPagamentoNaReserva(
+                situacao.referenceId, paymentId, situacao.valorCentavos,
+                situacao.pagoEm ?? new Date().toISOString(),
+              );
+              if (resultado === "confirmado" || resultado === "ja_confirmado") {
+                console.info("Mercado Pago: baixa registrada no Neon", { paymentId, resultado });
+                return new Response("ok");
+              }
+              if (resultado !== "pedido_nao_encontrado") {
+                console.error("Mercado Pago: baixa na reserva nao confirmada", { paymentId, resultado });
+                return new Response("revisao necessaria", { status: 409 });
+              }
+            } catch {
+              console.error("Mercado Pago: reserva indisponivel");
+              return new Response("reserva indisponivel", { status: 503 });
+            }
+          }
+          if (falhaBancoPrincipal && situacao.pago) {
+            return new Response("banco indisponivel", { status: 503 });
+          }
           await registrarEvento("pedido_nao_encontrado");
           return new Response("ok");
         }

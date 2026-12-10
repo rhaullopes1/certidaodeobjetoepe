@@ -22,6 +22,8 @@ type MPPayment = {
   status?: string;
   status_detail?: string;
   date_approved?: string | null;
+  transaction_amount?: number;
+  currency_id?: string;
   external_reference?: string | null;
   date_of_expiration?: string | null;
   point_of_interaction?: {
@@ -107,6 +109,8 @@ export async function consultarCobranca(paymentId: string) {
     cancelado: status === "cancelled" || status === "rejected" || status === "refunded",
     pagoEm: pagamento.date_approved ?? null,
     referenceId: pagamento.external_reference ?? null,
+    valorCentavos: typeof pagamento.transaction_amount === "number" && Number.isFinite(pagamento.transaction_amount) ? Math.round(pagamento.transaction_amount * 100) : null,
+    moeda: pagamento.currency_id ?? null,
     paymentId: pagamento.id ? String(pagamento.id) : paymentId,
   };
 }

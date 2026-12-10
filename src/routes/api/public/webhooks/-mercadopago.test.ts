@@ -8,8 +8,10 @@ const estado = vi.hoisted(() => ({
   eventos: [] as Array<Record<string, unknown>>,
   consulta: vi.fn(),
   emissao: vi.fn(),
+  reserva: vi.fn(),
 }));
 
+vi.mock("@/lib/reserva.server", () => ({ confirmarPagamentoNaReserva: estado.reserva }));
 vi.mock("@/lib/mercadopago.server", () => ({ consultarCobranca: estado.consulta }));
 vi.mock("@/lib/antecedentes.server", () => ({ processarEmissaoAntecedentes: estado.emissao }));
 vi.mock("@/integrations/supabase/client.server", () => {
@@ -64,6 +66,7 @@ beforeEach(() => {
   estado.eventos = [];
   estado.consulta.mockReset();
   estado.emissao.mockReset();
+  estado.reserva.mockReset();
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
@@ -150,5 +153,36 @@ describe("webhook Mercado Pago", () => {
     await POST({ request: requisicao("123") });
     expect(estado.updates.some((u) => "status" in u.patch)).toBe(false);
     expect(resultados()).toEqual(["ignorado_status_intermediario"]);
+  });
+
+  it("confirma Pix aprovado de pedido exclusivo da reserva", async () => {
+    estado.pedido = null;
+    estado.consulta.mockResolvedValue({ status: "approved", pago: true, referenceId: "COP-TESTE", paymentId: "123", valorCentavos: 14780, moeda: "BRL", pagoEm: "2026-12-10T00:00:00Z" });
+    estado.reserva.mockResolvedValue("confirmado");
+    const res = await POST({ request: requisicao("123") });
+    expect(res.status).toBe(200);
+    expect(estado.reserva).toHaveBeenCalledWith("COP-TESTE", "123", 14780, "2026-12-10T00:00:00Z");
+    expect(estado.emissao).not.toHaveBeenCalled();
+  });
+
+  it("reenvia quando a reserva nao consegue persistir", async () => {
+    estado.pedido = null;
+    estado.consulta.mockResolvedValue({ status: "approved", pago: true, referenceId: "COP-TESTE", paymentId: "123", valorCentavos: 14780, moeda: "BRL" });
+    estado.reserva.mockRejectedValue(new Error("offline"));
+    expect((await POST({ request: requisicao("123") })).status).toBe(503);
+  });
+
+  it("nao confirma pagamento de moeda divergente na reserva", async () => {
+    estado.pedido = null;
+    estado.consulta.mockResolvedValue({ status: "approved", pago: true, referenceId: "COP-TESTE", paymentId: "123", valorCentavos: 14780, moeda: "USD" });
+    await POST({ request: requisicao("123") });
+    expect(estado.reserva).not.toHaveBeenCalled();
+  });
+
+  it("nao confirma pagamento pendente na reserva", async () => {
+    estado.pedido = null;
+    estado.consulta.mockResolvedValue({ status: "pending", pago: false, referenceId: "COP-TESTE", paymentId: "123", valorCentavos: 14780, moeda: "BRL" });
+    await POST({ request: requisicao("123") });
+    expect(estado.reserva).not.toHaveBeenCalled();
   });
 });
