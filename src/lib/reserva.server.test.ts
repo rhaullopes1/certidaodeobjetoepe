@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { salvarNaReserva } from "./reserva.server";
+import { salvarNaReserva, consultarStatusNaReserva } from "./reserva.server";
 
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 
@@ -23,5 +23,20 @@ describe("salvarNaReserva", () => {
     vi.stubEnv("RESERVA_DATABASE_URL", "postgresql://u:p@ep-x.c-2.sa-east-1.aws.neon.tech/neondb");
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     expect(await salvarNaReserva("vidafactory", {})).toBe(false);
+  });
+});
+
+describe("consultarStatusNaReserva", () => {
+  it("consulta apenas status com protocolo e email do pedido", async () => {
+    vi.stubEnv("RESERVA_DATABASE_URL", "postgresql://u:p@ep-x.c-2.sa-east-1.aws.neon.tech/neondb");
+    const f = vi.fn().mockResolvedValue(new Response(JSON.stringify({ rows: [{ status: "pago", pago_em: "2026-12-10T00:00:00Z", extra: "ignorar" }] })));
+    vi.stubGlobal("fetch", f);
+    expect(await consultarStatusNaReserva("COP-TESTE", "teste@example.invalid")).toEqual({ status: "pago", pagoEm: "2026-12-10T00:00:00Z" });
+    expect(JSON.parse(String(f.mock.calls[0][1].body)).params).toEqual(["COP-TESTE", "teste@example.invalid"]);
+  });
+  it("nao inventa status quando nao existe pedido", async () => {
+    vi.stubEnv("RESERVA_DATABASE_URL", "postgresql://u:p@ep-x.c-2.sa-east-1.aws.neon.tech/neondb");
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response(JSON.stringify({ rows: [] }))));
+    expect(await consultarStatusNaReserva("COP-TESTE", "teste@example.invalid")).toBeNull();
   });
 });
