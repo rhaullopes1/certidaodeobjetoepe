@@ -318,7 +318,7 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
         console.error("Contingência: e-mail da equipe falhou, pedido seguro no banco reserva", e);
       });
       // Tenta o Pix dinâmico do Mercado Pago (cai na conta MP); sem ele, Pix fixo no CNPJ da mesma conta.
-      let pixMp: { pix_codigo: string; pix_qrcode_url: string | null; pix_expira_em: string | null } | null = null;
+      let pixMp: { pix_codigo: string; pix_qrcode_url: string | null; pix_expira_em: string | null; mercadopago_payment_id: string } | null = null;
       try {
         const { mercadoPagoPixHabilitado } = await import("./pagamentos.server");
         if (mercadoPagoPixHabilitado()) {
@@ -331,7 +331,7 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
             whatsapp: registro.whatsapp,
             valorCentavos,
           });
-          pixMp = { pix_codigo: c.codigo, pix_qrcode_url: c.qrCodeUrl, pix_expira_em: c.expiraEm };
+          pixMp = { pix_codigo: c.codigo, pix_qrcode_url: c.qrCodeUrl, pix_expira_em: c.expiraEm, mercadopago_payment_id: c.orderId };
         }
       } catch (e) {
         console.error("Contingência: Pix Mercado Pago indisponível, usando Pix fixo", e);

@@ -6,6 +6,7 @@ import { createFileRoute } from "@tanstack/react-router";
 export const Route = createFileRoute("/api/public/webhooks/mercadopago")({
   server: {
     handlers: {
+      GET: () => new Response("mercadopago-reserva-v2", { headers: { "cache-control": "no-store", "content-type": "text/plain" } }),
       POST: async ({ request }) => {
         let payload: {
           type?: string;

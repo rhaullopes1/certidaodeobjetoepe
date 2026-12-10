@@ -21,9 +21,11 @@ async function executar(request: Request) {
   if (!autorizado) return new Response("Unauthorized", { status: 401 });
 
   try {
+    const { conciliarReservaMercadoPago } = await import("@/lib/reserva-conciliacao.server");
+    const conciliacao = await conciliarReservaMercadoPago().catch(() => ({ erro: "reserva_indisponivel" }));
     const { processarRecuperacao } = await import("@/lib/recuperacao.server");
     const resultado = await processarRecuperacao();
-    return new Response(JSON.stringify(resultado), {
+    return new Response(JSON.stringify({ ...resultado, conciliacao }), {
       status: 200,
       headers: { "content-type": "application/json", "cache-control": "no-store" },
     });
