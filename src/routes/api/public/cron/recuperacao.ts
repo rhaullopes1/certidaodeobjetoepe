@@ -1,6 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 async function executar(request: Request) {
+  // Rota independente: nenhuma consulta ao Supabase e nenhum envio em GET.
+  if (request.headers.get("x-reserva-cron") === "v2") {
+    if (request.method !== "POST") return new Response("Method Not Allowed",{status:405});
+    const bearer=(request.headers.get("authorization")??"").replace(/^Bearer\s+/i,"").trim();
+    const { verificarCronGitHub }=await import("@/lib/recuperacao-oidc.server");
+    if(!await verificarCronGitHub(bearer)) return new Response("Unauthorized",{status:401});
+    try {
+      const { processarRecuperacaoReserva }=await import("@/lib/recuperacao-reserva.server");
+      const r=await processarRecuperacaoReserva();
+      return Response.json(r,{status:r.erros?503:200,headers:{"cache-control":"no-store"}});
+    } catch {return Response.json({erro:"reserva_indisponivel"},{status:503});}
+  }
+  if(request.method==="GET"&&new URL(request.url).searchParams.get("health")==="neon")
+    return new Response("recuperacao-neon-v2",{headers:{"cache-control":"no-store","content-type":"text/plain"}});
   const header = request.headers.get("authorization") ?? "";
   const enviado = header.replace(/^Bearer\s+/i, "").trim();
   if (!enviado) return new Response("Unauthorized", { status: 401 });
