@@ -1,0 +1,5 @@
+import { describe,it,expect } from "vitest";
+import { claimsCronValidos, verificarCronGitHub } from "./recuperacao-oidc.server";
+const now=2000000000;
+const p={iss:"https://token.actions.githubusercontent.com",aud:"https://certidaodeobjetoepe.org/recuperacao-neon",repository:"rhaullopes1/certidaodeobjetoepe",repository_id:"1358306237",ref:"refs/heads/main",workflow_ref:"rhaullopes1/certidaodeobjetoepe/.github/workflows/recuperacao-neon.yml@refs/heads/main",event_name:"schedule",exp:now+300,nbf:now-1,iat:now-1};
+describe("cron OIDC",()=>{it("aceita claims do workflow certo",()=>expect(claimsCronValidos(p,now)).toBe(true));it("recusa repositorio diferente, PR, workflow e audience divergentes e token expirado",()=>{for(const override of [{repository_id:"1"},{event_name:"pull_request"},{workflow_ref:"outro"},{aud:"outro"},{exp:now},{ref:"refs/heads/teste"}]) expect(claimsCronValidos({...p,...override},now)).toBe(false);});it("recusa token sem assinatura",async()=>expect(await verificarCronGitHub("invalido")).toBe(false));});
