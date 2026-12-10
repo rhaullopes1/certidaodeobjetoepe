@@ -25,7 +25,7 @@ async function executar(request: Request) {
     const conciliacao = await conciliarReservaMercadoPago().catch(() => ({ erro: "reserva_indisponivel" }));
     const { processarRecuperacao } = await import("@/lib/recuperacao.server");
     const resultado = await processarRecuperacao();
-    return new Response(JSON.stringify({ resultado, conciliacao }), {
+    return new Response(JSON.stringify({ ...resultado, conciliacao }), {
       status: 200,
       headers: { "content-type": "application/json", "cache-control": "no-store" },
     });
