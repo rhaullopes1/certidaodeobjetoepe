@@ -57,3 +57,32 @@ export async function confirmarPagamentoNaReserva(
   if (!resultado) throw new Error("Reserva: baixa sem resultado");
   return resultado;
 }
+
+async function consultaRestritaReserva(query: string, params: string[]): Promise<Record<string, unknown>[]> {
+  const url = process.env["RESERVA_DATABASE_URL"];
+  if (!url) throw new Error("Reserva nao configurada");
+  const host = new URL(url).hostname.replace(/^[^.]+\./, "api.");
+  const resposta = await fetch(`https://${host}/sql`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Neon-Connection-String": url },
+    body: JSON.stringify({ query, params }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!resposta.ok) throw new Error("Reserva: consulta indisponivel");
+  const body = await resposta.json() as { rows?: Record<string, unknown>[] };
+  if (!Array.isArray(body.rows)) throw new Error("Reserva: resposta invalida");
+  return body.rows;
+}
+
+export async function consultarStatusNaReserva(protocolo: string, email: string) {
+  const rows = await consultaRestritaReserva("select * from public.certidao_status_reserva($1::text,$2::text)", [protocolo, email]);
+  const r = rows[0];
+  if (!r || typeof r.status !== "string") return null;
+  return { status: r.status, pagoEm: typeof r.pago_em === "string" ? r.pago_em : null };
+}
+
+export async function listarPendentesReserva() {
+  const rows = await consultaRestritaReserva("select * from public.certidao_pendentes_mp($1::integer)", ["50"]);
+  return rows.flatMap(r => typeof r.protocolo === "string" && Number.isSafeInteger(Number(r.valor_centavos)) && Number(r.valor_centavos) > 0
+    ? [{ protocolo: r.protocolo, valorCentavos: Number(r.valor_centavos) }] : []);
+}
