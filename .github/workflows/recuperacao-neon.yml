@@ -1,0 +1,34 @@
+name: Recuperacao Neon
+on:
+  schedule:
+    - cron: '3,13,23,33,43,53 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recuperacao-neon.yml']
+permissions:
+  id-token: write
+  contents: read
+concurrency:
+  group: recuperacao-neon
+  cancel-in-progress: false
+jobs:
+  recuperar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Conferir versao publicada
+        run: |
+          set -eu
+          for n in $(seq 1 20); do
+            if [ "$(curl -fsS --max-time 10 'https://certidaodeobjetoepe.org/api/public/cron/recuperacao?health=neon' || true)" = recuperacao-neon-v2 ]; then exit 0; fi
+            sleep 15
+          done
+          exit 1
+      - name: Executar recuperacao autenticada
+        run: |
+          set -eu
+          JWT=$(curl -fsS --max-time 15 -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=https%3A%2F%2Fcertidaodeobjetoepe.org%2Frecuperacao-neon" | jq -er .value)
+          echo "::add-mask::$JWT"
+          curl -fsS --max-time 90 -X POST -H "Authorization: Bearer $JWT" -H "x-reserva-cron: v2" https://certidaodeobjetoepe.org/api/public/cron/recuperacao
