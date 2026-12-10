@@ -31,3 +31,29 @@ export async function salvarNaReserva(
     return false;
   }
 }
+
+/** Baixa no Neon somente apos consulta autenticada ao Mercado Pago.
+ * A funcao SQL confere protocolo e valor, e grava pedido + evento atomicamente.
+ * Nenhum SELECT/UPDATE geral e concedido ao usuario da aplicacao.
+ */
+export async function confirmarPagamentoNaReserva(
+  protocolo: string, paymentId: string, valorCentavos: number, pagoEm: string,
+): Promise<string> {
+  const url = process.env["RESERVA_DATABASE_URL"];
+  if (!url) throw new Error("Reserva nao configurada");
+  const host = new URL(url).hostname.replace(/^[^.]+\./, "api.");
+  const resposta = await fetch(`https://${host}/sql`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Neon-Connection-String": url },
+    body: JSON.stringify({
+      query: "select public.certidao_confirmar_mp($1::text,$2::text,$3::bigint,$4::timestamptz) as resultado",
+      params: [protocolo, paymentId, String(valorCentavos), pagoEm],
+    }),
+    signal: AbortSignal.timeout(8000),
+  });
+  if (!resposta.ok) throw new Error(`Reserva: baixa recusada (${resposta.status})`);
+  const body = await resposta.json() as { rows?: Array<{ resultado?: string }> };
+  const resultado = body.rows?.[0]?.resultado;
+  if (!resultado) throw new Error("Reserva: baixa sem resultado");
+  return resultado;
+}
