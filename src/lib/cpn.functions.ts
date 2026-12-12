@@ -80,7 +80,7 @@ export const localizarProcesso = createServerFn({ method: "POST" })
           route_id: r.rota?.id ?? null,
           demo: r.demo,
           fonte: r.datajud?.status === "ok" ? r.datajud.fonte : "Cadastro CNJ (não confirmado pela fonte)",
-          dados_json: JSON.parse(JSON.stringify({ processo: r.processo, datajud: r.datajud, alertas: r.alertas })) as Json,
+          dados_json: JSON.parse(JSON.stringify({ processo: r.processo, datajud: r.datajud, alertas: r.alertas })) as NonNullable<Json>,
           operador_id: userId,
         })
         .select("id")
