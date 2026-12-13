@@ -84,7 +84,7 @@ function PublicoPage() {
       <article className="w-full px-4 py-6 sm:px-8 sm:py-14 lg:py-20">
         <div className="mx-auto w-full max-w-3xl">
           <nav aria-label="Trilha de navegação" className="text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-foreground">Início</Link>
+            <Link to="/" className="hover:text-foreground">Certidão de Objeto e Pé</Link>
             <span className="px-2">/</span>
             <Link to="/certidao-de-objeto-e-pe/para" className="hover:text-foreground">
               Para o seu caso

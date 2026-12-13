@@ -81,7 +81,7 @@ function GuiaPage() {
       <article className="w-full px-4 py-14 sm:px-8 lg:py-20">
         <div className="mx-auto w-full max-w-3xl">
           <nav aria-label="Trilha de navegação" className="text-xs text-muted-foreground">
-            <Link to="/" className="hover:text-foreground">Início</Link>
+            <Link to="/" className="hover:text-foreground">Certidão de Objeto e Pé</Link>
             <span className="px-2">/</span>
             <Link to="/guias" className="hover:text-foreground">Guias</Link>
           </nav>

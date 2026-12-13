@@ -133,7 +133,7 @@ export function TjspLanding() {
         <section className="px-5 py-16 sm:px-8 lg:py-24">
           <div className="mx-auto w-full max-w-6xl">
             <nav aria-label="Trilha" className="text-xs text-muted-foreground">
-              <Link to="/" className="hover:underline">Início</Link>
+              <Link to="/" className="hover:underline">Certidão de Objeto e Pé</Link>
               <span className="px-2">/</span>
               <Link to="/certidao-de-objeto-e-pe" className="hover:underline">Estados</Link>
               <span className="px-2">/</span>

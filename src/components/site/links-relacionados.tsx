@@ -6,6 +6,7 @@ import { Link } from "@tanstack/react-router";
  * para que essas páginas não fiquem alcançáveis apenas pelo sitemap.
  */
 const HUBS = [
+  { to: "/", label: "Certidão de Objeto e Pé online" },
   { to: "/solicitar", label: "Solicitar certidão online" },
   { to: "/certidao-de-objeto-e-pe", label: "Certidão por estado" },
   { to: "/certidao-de-objeto-e-pe/para", label: "Para o seu caso" },
