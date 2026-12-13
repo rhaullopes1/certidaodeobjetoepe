@@ -455,10 +455,24 @@ export async function reenviarEtapaManual(id: string) {
   return { ok: true };
 }
 
-export async function marcarComoPago(id: string) {
+export async function marcarComoPago(id: string, autorId: string) {
   const db = await admin();
   const row = await buscarRegistro(id);
   if (!row) throw new Error("Registro não encontrado.");
+
+  // Ninguém confirma o pagamento de um pedido próprio (por conta ou e-mail).
+  const [{ data: pedido }, { data: autor }] = await Promise.all([
+    db.from("pedidos").select("user_id, email, status").eq("id", row.pedido_id).maybeSingle(),
+    db.auth.admin.getUserById(autorId),
+  ]);
+  if (!pedido) throw new Error("Pedido não encontrado.");
+  const emailAutor = autor?.user?.email?.toLowerCase() ?? "";
+  if (pedido.user_id === autorId || (emailAutor && pedido.email?.toLowerCase() === emailAutor)) {
+    throw new Error("Você não pode confirmar o pagamento de um pedido seu.");
+  }
+  if (pedido.status !== "aguardando_pagamento") {
+    throw new Error("Este pedido não está aguardando pagamento.");
+  }
 
   await db
     .from("pedidos")

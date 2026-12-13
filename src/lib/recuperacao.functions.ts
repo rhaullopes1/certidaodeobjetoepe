@@ -35,9 +35,14 @@ export const marcarPagoRecuperacao = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((data: unknown) => idSchema.parse(data))
   .handler(async ({ data, context }) => {
-    await exigirEquipe(context);
+    const { data: papeis, error } = await context.supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", context.userId)
+      .eq("role", "admin");
+    if (error || !papeis?.length) throw new Error("Somente administradores podem confirmar pagamento.");
     const { marcarComoPago } = await import("./recuperacao.server");
-    return marcarComoPago(data.id);
+    return marcarComoPago(data.id, context.userId);
   });
 
 export const cancelarRecuperacaoFn = createServerFn({ method: "POST" })
