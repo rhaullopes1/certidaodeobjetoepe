@@ -71,7 +71,7 @@ export const finalidadeField = z.enum(
     "financiamento_bancario",
     "outro",
   ],
-  { errorMap: () => ({ message: "Selecione a finalidade da certidão" }) },
+  { error: "Selecione a finalidade da certidão" },
 );
 
 export const cpfField = z.string().trim().refine(cpfValido, "CPF inválido");
