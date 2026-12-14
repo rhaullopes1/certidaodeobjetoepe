@@ -23,7 +23,7 @@ jobs:
         run: |
           set -eu
           bun install --frozen-lockfile
-          bun audit fix || true
+          node --input-type=module -e 'import fs from "node:fs"; const p=JSON.parse(fs.readFileSync("package.json","utf8")); p.dependencies.zod="^4.6.6"; p.overrides={...p.overrides,"@modelcontextprotocol/sdk":"^1.32.0","@modelcontextprotocol/server":"^2.3.0"}; fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n");'
           bun install
           bun audit --audit-level=high || true
           git diff --stat -- package.json bun.lock
