@@ -1,0 +1,38 @@
+name: Temporary dependency remediation
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+permissions:
+  contents: read
+jobs:
+  resolve:
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'fix/dependency-audit-2026-12-14'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - name: Resolve audited dependencies
+        shell: bash
+        run: |
+          set -eu
+          bun install --frozen-lockfile
+          bun audit fix || true
+          bun install
+          bun audit --audit-level=high || true
+          git diff --stat -- package.json bun.lock
+          git diff --binary -- package.json bun.lock | base64 -w 500 | sed 's/^/DEPENDENCY_PATCH:/'
+      - name: Verify resolved dependency graph
+        run: |
+          bun install --frozen-lockfile
+          bun run tsc --noEmit
+          bunx vitest run
+          bun run build
+      - name: Audit without exceptions
+        run: bun audit --audit-level=high
