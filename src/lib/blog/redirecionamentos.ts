@@ -9,4 +9,7 @@ export const REDIRECIONAMENTOS_BLOG: Record<string, string> = {
   "certidao-narratoria-o-que-e": "o-que-e-certidao-narratoria",
 };
 
-export const destinoRedirecionamento = (slug: string) => REDIRECIONAMENTOS_BLOG[slug];
+export const destinoRedirecionamento = (slug: string): string | undefined =>
+  Object.prototype.hasOwnProperty.call(REDIRECIONAMENTOS_BLOG, slug)
+    ? REDIRECIONAMENTOS_BLOG[slug]
+    : undefined;
