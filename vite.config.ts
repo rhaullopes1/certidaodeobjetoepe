@@ -7,6 +7,7 @@
 import path from "node:path";
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
+import { imagetools } from "vite-imagetools";
 import { mcpPlugin } from "@lovable.dev/mcp-js/stacks/tanstack/vite";
 
 const serverEnv = loadEnv(process.env["NODE_ENV"] ?? "development", process.cwd(), "");
@@ -22,7 +23,7 @@ export default defineConfig({
 
   },
   vite: {
-    plugins: [mcpPlugin()],
+    plugins: [imagetools(), mcpPlugin()],
     server: {
       allowedHosts: ["operacao.flydox.net"],
     },

@@ -17,7 +17,7 @@ import {
   ChevronDown,
   Star,
 } from "lucide-react";
-import heroImage from "@/assets/hero-certidao.jpg";
+import heroImage from "@/assets/hero-certidao.jpg?format=webp";
 import logoAsset from "@/assets/logo-certidao.png.asset.json";
 import { ESTADOS, FAQ, EMAIL_CONTATO, EMPRESA, YOUTUBE_CHANNEL, INSTAGRAM_PROFILE, FACEBOOK_PAGE, GOOGLE_PROFILE, TIKTOK_PROFILE } from "@/lib/site";
 import { AlternativasContato } from "@/components/site/alternativas-contato";
@@ -193,6 +193,7 @@ function Hero() {
               width={1280}
               height={1024}
               alt="Certidão judicial oficial com selo dourado emitida digitalmente"
+              fetchPriority="high"
               className="w-full rounded-3xl border border-primary-foreground/10 shadow-2xl"
             />
           </div>
