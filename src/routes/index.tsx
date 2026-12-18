@@ -29,11 +29,11 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Certidão de Objeto e Pé Online | Solicitação em Todo Brasil" },
+      { title: "Certidão de Objeto e Pé Online | Solicite em Todo Brasil" },
       {
         name: "description",
         content:
-          "Solicite sua Certidão de Objeto e Pé online. Nossa equipe auxilia na solicitação junto aos tribunais brasileiros e acompanha até a emissão.",
+          "Solicite sua Certidão de Objeto e Pé online com assistência em todo o Brasil. Envie os dados do processo e nossa equipe acompanha o pedido até a emissão.",
       },
       {
         property: "og:title",
