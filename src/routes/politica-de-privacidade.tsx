@@ -15,7 +15,7 @@ export const Route = createFileRoute("/politica-de-privacidade")({
         property: "og:description",
         content: "Como tratamos os dados enviados em solicitações de certidões judiciais.",
       },
-      { property: "og:url", content: "/politica-de-privacidade" },
+      { property: "og:url", content: "https://certidaodeobjetoepe.org/politica-de-privacidade" },
       { property: "og:type", content: "website" },
     ],
     links: [{ rel: "canonical", href: "https://certidaodeobjetoepe.org/politica-de-privacidade" }],

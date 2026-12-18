@@ -15,7 +15,7 @@ export const Route = createFileRoute("/termos-de-uso")({
         property: "og:description",
         content: "Condições do serviço de assessoria para obtenção de certidões judiciais.",
       },
-      { property: "og:url", content: "/termos-de-uso" },
+      { property: "og:url", content: "https://certidaodeobjetoepe.org/termos-de-uso" },
       { property: "og:type", content: "website" },
     ],
     links: [{ rel: "canonical", href: "https://certidaodeobjetoepe.org/termos-de-uso" }],

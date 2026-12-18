@@ -90,7 +90,6 @@ const headOperacional = () => ({
     { property: "og:title", content: "PORTAL OPERACIONAL | efficiency" },
     { property: "og:description", content: "Acesso restrito ao portal operacional da efficiency." },
     { property: "og:type", content: "website" },
-    { property: "og:url", content: URL_PORTAL_OPERACIONAL },
     { property: "og:image", content: IMAGEM_PORTAL_OPERACIONAL },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:image", content: IMAGEM_PORTAL_OPERACIONAL },
@@ -125,6 +124,11 @@ function headComercial() {
         name: "description",
         content:
           "Solicite sua Certidão de Objeto e Pé online. Nossa equipe auxilia na solicitação junto aos tribunais brasileiros.",
+      },
+      { property: "og:title", content: "Certidão de Objeto e Pé | Assessoria Online" },
+      {
+        property: "og:description",
+        content: "Assessoria online para solicitar e acompanhar a Certidão de Objeto e Pé em tribunais de todo o Brasil.",
       },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Certidão Objeto e Pé" },

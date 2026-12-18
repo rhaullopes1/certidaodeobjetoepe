@@ -29,20 +29,20 @@ export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: "Certidão de Objeto e Pé Online | Solicite em Todo Brasil" },
+      { title: "Certidão de Objeto e Pé Online | Assessoria Nacional" },
       {
         name: "description",
         content:
-          "Solicite sua Certidão de Objeto e Pé online com assistência em todo o Brasil. Envie os dados do processo e nossa equipe acompanha o pedido até a emissão.",
+          "Solicite sua Certidão de Objeto e Pé com assessoria em todo o Brasil. Envie os dados do processo; nossa equipe faz o pedido no tribunal e acompanha até a emissão.",
       },
       {
         property: "og:title",
-        content: "Certidão de Objeto e Pé Online | Solicitação em Todo Brasil",
+        content: "Certidão de Objeto e Pé Online | Assessoria Nacional",
       },
       {
         property: "og:description",
         content:
-          "Emita sua certidão judicial sem burocracia. Atendimento nacional, suporte por e-mail e acompanhamento até a conclusão.",
+          "Solicite sua Certidão de Objeto e Pé com assessoria em todo o Brasil. Envie os dados do processo; nossa equipe faz o pedido no tribunal e acompanha até a emissão.",
       },
       { property: "og:url", content: "https://certidaodeobjetoepe.org/" },
       { property: "og:type", content: "website" },
