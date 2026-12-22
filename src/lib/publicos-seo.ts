@@ -37,7 +37,7 @@ const COMO_PEDIR: PublicoSecao = {
     "1. Informe o número do processo (padrão CNJ, 20 dígitos) — o site já identifica tribunal, estado e cidade.",
     "2. Informe o nome completo e o CPF da parte relacionada ao processo.",
     "3. Confira o resumo do pedido e o valor: " + PRECOS,
-    "4. Pague com cartão de crédito, Apple Pay, Google Pay ou Pix.",
+    "4. Pague por Pix, com confirmação automática.",
     "5. Receba o protocolo por e-mail e acompanhe até a entrega da certidão.",
   ],
 };
@@ -49,7 +49,7 @@ const FAQ_COMUM = [
   },
   {
     q: "Quanto custa?",
-    a: `Os valores são fechados, sem surpresa: ${PRECOS} O pagamento é feito no site, com cartão, carteiras digitais ou Pix.`,
+    a: `Os valores são fechados, sem surpresa: ${PRECOS} O pagamento é feito no site, por Pix.`,
   },
   {
     q: "Preciso ir ao fórum?",

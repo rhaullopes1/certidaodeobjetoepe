@@ -7,28 +7,26 @@ interface Props {
   protocolo?: string
   processo?: string
   valor?: string
-  parcela?: string
   url?: string
 }
 
-const Email = ({ nome, protocolo, processo, valor, parcela, url }: Props) => (
+const Email = ({ nome, protocolo, processo, valor, url }: Props) => (
   <Html lang="pt-BR" dir="ltr">
     <Head />
-    <Preview>{`Seu pedido ${protocolo ?? ''} continua salvo — agora em até 3x no cartão`}</Preview>
+    <Preview>{`Seu pedido ${protocolo ?? ''} continua salvo — conclua pelo Pix`}</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={brand}>Certidão de Objeto e Pé</Text>
         <Heading style={h1}>{nome ? `${nome}, seu pedido continua salvo` : 'Seu pedido continua salvo'}</Heading>
         <Text style={text}>
           Você havia solicitado a Certidão de Objeto e Pé do seu processo, mas o pagamento não foi
-          concluído. Sabemos que nem sempre dá para pagar à vista, por isso agora você pode
-          pagar por Pix ou parcelar no cartão.
+          concluído. Seu pedido continua salvo e você pode concluir agora mesmo pelo Pix.
         </Text>
         <Section style={box}>
           <Text style={label}>Protocolo</Text>
           <Text style={value}>{protocolo ?? '—'}</Text>
           {processo ? (<><Text style={label}>Processo</Text><Text style={value}>{processo}</Text></>) : null}
-          {valor ? (<><Text style={label}>Valor</Text><Text style={value}>{valor}{parcela ? ` ou 3x de ${parcela} no cartão` : ''}</Text></>) : null}
+          {valor ? (<><Text style={label}>Valor</Text><Text style={value}>{valor} no Pix</Text></>) : null}
         </Section>
         {url ? (
           <Section style={{ textAlign: 'center' as const, margin: '20px 0' }}>
@@ -52,14 +50,13 @@ const Email = ({ nome, protocolo, processo, valor, parcela, url }: Props) => (
 export const template = {
   component: Email,
   subject: (data: Record<string, any>) =>
-    `${data?.['nome'] ? `${data['nome']}, s` : 'S'}eu pedido de Certidão de Objeto e Pé agora pode ser parcelado em 3x`,
+    `${data?.['nome'] ? `${data['nome']}, s` : 'S'}eu pedido de Certidão de Objeto e Pé continua salvo`,
   displayName: 'Reativação mensal (dias 5 e 10)',
   previewData: {
     nome: 'Maria',
     protocolo: 'COP2026ABC123',
     processo: '0000000-00.2024.8.26.0100',
     valor: 'R$ 247,00',
-    parcela: 'R$ 82,33',
     url: 'https://certidaodeobjetoepe.org/pedido/COP2026ABC123',
   },
 } satisfies TemplateEntry

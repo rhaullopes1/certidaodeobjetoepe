@@ -30,7 +30,7 @@ const PONTOS = [
   {
     titulo: "O prazo começa quando o pagamento é confirmado",
     texto:
-      "Assim que o Pix ou o cartão é aprovado, começam a contar os dias úteis. Você recebe um aviso por e-mail com o número de acompanhamento do seu pedido.",
+      "Assim que o Pix é confirmado, começam a contar os dias úteis. Você recebe um aviso por e-mail com o número de acompanhamento do seu pedido.",
   },
   {
     titulo: "Você acompanha cada passo",

@@ -22,9 +22,9 @@ export const GUIAS_SEO: GuiaSeo[] = [
     titulo: "Como Solicitar Certidão de Objeto e Pé Online (Passo a Passo)",
     h1: "Como solicitar a Certidão de Objeto e Pé online: passo a passo",
     descricao:
-      "Passo a passo para pedir a Certidão de Objeto e Pé online: dados necessários, prazos por tribunal, pagamento por Pix ou cartão e acompanhamento por protocolo.",
+      "Passo a passo para pedir a Certidão de Objeto e Pé online: dados necessários, prazos por tribunal, pagamento por Pix e acompanhamento por protocolo.",
     resumo:
-      "Você informa o número do processo, o nome completo e o CPF da parte, paga por Pix ou cartão e acompanha a emissão pelo número de protocolo. Todo o pedido é digital, sem ida ao fórum.",
+      "Você informa o número do processo, o nome completo e o CPF da parte, paga por Pix e acompanha a emissão pelo número de protocolo. Todo o pedido é digital, sem ida ao fórum.",
     secoes: [
       {
         h2: "O que você precisa antes de pedir",
@@ -47,7 +47,7 @@ export const GUIAS_SEO: GuiaSeo[] = [
         lista: [
           "1. Abra a página de solicitação e informe os dados do processo.",
           "2. Confira o resumo do pedido e o valor calculado pela quantidade de certidões.",
-          "3. Pague por Pix (QR Code ou copia e cola) ou por cartão de crédito.",
+          "3. Pague por Pix (QR Code ou copia e cola).",
           "4. Receba o número de protocolo por e-mail, junto do comprovante em PDF.",
           "5. Acompanhe o andamento pelo protocolo na página de acompanhamento.",
         ],

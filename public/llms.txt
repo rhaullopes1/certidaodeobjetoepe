@@ -1,6 +1,6 @@
 # Certidão de Objeto e Pé
 
-> Serviço online de solicitação de Certidão de Objeto e Pé em processos judiciais de todos os tribunais do Brasil, com pagamento por Pix ou cartão e entrega digital em PDF.
+> Serviço online de solicitação de Certidão de Objeto e Pé em processos judiciais de todos os tribunais do Brasil, com pagamento por Pix e entrega digital em PDF.
 
 Informe o número do processo, o nome completo e o CPF da parte envolvida. Nossa equipe protocola o requerimento no tribunal correto (Justiça Estadual, Federal, do Trabalho ou tribunais superiores) e acompanha até a emissão.
 

@@ -392,11 +392,11 @@ export async function listarRecuperacao() {
     ultimoErro: r.ultimo_erro,
   }));
 
-  // Enriquece as linhas com o WhatsApp e o link de checkout do pedido,
+  // Enriquece as linhas com o WhatsApp do pedido,
   // apenas o necessário para o botão de recuperação manual.
   const { data: pedidos } = await db
     .from("pedidos")
-    .select("id, whatsapp, checkout_url")
+    .select("id, whatsapp")
     .in("id", linhasBase.map((l) => l.pedidoId));
   const pedidoPorId = new Map((pedidos ?? []).map((p) => [p.id, p]));
 
@@ -405,7 +405,6 @@ export async function listarRecuperacao() {
     return {
       ...l,
       whatsapp: p?.whatsapp ?? null,
-      linkPagamento: p?.checkout_url || l.linkPagamento,
     };
   });
 

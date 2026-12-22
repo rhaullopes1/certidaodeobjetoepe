@@ -6,8 +6,8 @@
 //   3. Cadastre a URL de notificação no painel do Mercado Pago:
 //      https://certidaodeobjetoepe.org/api/public/webhooks/mercadopago
 //   4. Faça um pedido de teste e confira o status "pago" automático.
-// Sem a flag (padrão), o site continua com o Pix fixo (confirmação manual)
-// e o cartão via Stripe — exatamente o comportamento atual em produção.
+// Sem a flag, o site usa o Pix fixo (confirmação manual). O recebimento é
+// somente por Pix: não há cobrança por cartão.
 //
 // O token NUNCA pode ir para o browser: estes helpers são server-only.
 

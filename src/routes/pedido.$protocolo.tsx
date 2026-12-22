@@ -12,7 +12,7 @@ import {
   FileText,
   Download,
 } from "lucide-react";
-import { consultarPedido, regerarCobranca, consultarStatusReserva } from "@/lib/pedidos.functions";
+import { consultarPedido, consultarStatusReserva } from "@/lib/pedidos.functions";
 import {
   
   PIX,
@@ -100,28 +100,6 @@ function PedidoPage() {
 
   const [qr, setQr] = useState<string | null>(null);
   const [copiado, setCopiado] = useState(false);
-  const novoLink = useServerFn(regerarCobranca);
-  const [gerando, setGerando] = useState(false);
-  const [falhouLink, setFalhouLink] = useState(false);
-
-  async function tentarNovamente() {
-    setGerando(true);
-    setFalhouLink(false);
-    try {
-      const atualizado = await novoLink({ data: { protocolo } });
-      if (atualizado?.checkoutUrl) {
-        await refetch();
-        window.open(atualizado.checkoutUrl, "_blank", "noopener,noreferrer");
-      } else {
-        setFalhouLink(true);
-      }
-    } catch {
-      setFalhouLink(true);
-    } finally {
-      setGerando(false);
-    }
-  }
-
   useEffect(() => {
     if (!data?.protocolo) return;
     trackGenerateLead(data.protocolo, data.valorCentavos);
@@ -390,12 +368,12 @@ function PedidoPage() {
                   )}
                   <p className="text-sm font-semibold">
                     {data.reativadoEm
-                      ? "Conclua o pagamento por Pix ou em até 3x no cartão para iniciar a emissão do seu documento."
+                      ? "Conclua o pagamento por Pix para iniciar a emissão do seu documento."
                       : "Sua solicitação está salva — falta só o pagamento para entrar na fila de emissão."}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Pedidos pagos entram na fila na ordem de confirmação. Pague por Pix ou cartão
-                    de crédito, como preferir.
+                    Pedidos pagos entram na fila na ordem de confirmação. O pagamento é
+                    feito por Pix.
                   </p>
                   <a
                     href={`mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent(`Pedido ${data.protocolo}`)}`}
@@ -408,145 +386,9 @@ function PedidoPage() {
                   </a>
                 </div>
 
-                {data.checkoutUrl ? (
-                  <>
-                    {data.pixCopiaECola ? (
-                      <div className="mt-4 rounded-2xl border-2 border-accent/60 bg-accent/5 p-5">
-                        <div className="flex items-center gap-2">
-                          <span className="inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-accent-foreground">
-                            Recomendado
-                          </span>
-                          <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                            Opção 1
-                          </span>
-                        </div>
-                        <h3 className="mt-2 text-base font-bold">
-                          Pague por Pix — {formatarBRL(data.valorCentavos)}
-                        </h3>
-                        <p className="mt-1 text-sm text-muted-foreground">
-                          Escaneie o QR Code no app do seu banco ou use o código copia e cola.
-                        </p>
-                        <PassosPix
-                          className="mt-4"
-                          confirmacaoAutomatica={data.confirmacaoAutomatica}
-                        />
-                        <div className="mt-4 grid place-items-center rounded-2xl bg-card p-4">
-                          {qr ? (
-                            <img
-                              src={qr}
-                              width={240}
-                              height={240}
-                              alt={`QR Code Pix para o protocolo ${data.protocolo}`}
-                              className="h-60 w-60"
-                            />
-                          ) : (
-                            <div className="grid h-60 w-60 place-items-center text-muted-foreground">
-                              <Loader2 className="h-5 w-5 animate-spin" />
-                            </div>
-                          )}
-                        </div>
-                        <p className="mt-4 break-all rounded-xl bg-secondary px-4 py-3 font-mono text-[11px] leading-relaxed text-muted-foreground">
-                          {data.pixCopiaECola}
-                        </p>
-                        <button
-                          onClick={copiar}
-                          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
-                        >
-                          {copiado ? (
-                            <>
-                              <Check className="h-4 w-4" /> Código copiado
-                            </>
-                          ) : (
-                            <>
-                              <Copy className="h-4 w-4" /> Copiar código Pix
-                            </>
-                          )}
-                        </button>
-{data.confirmacaoAutomatica && (<PixLive className="mt-2.5" estado={isRefetchError ? "erro" : "aguardando"} />)}
-                        <p className="mt-3 text-xs text-muted-foreground">
-                          No seu banco aparecerá{" "}
-                          <strong className="font-semibold text-foreground">
-                            {data.confirmacaoAutomatica ? PIX_DINAMICO.nome : PIX.nome}
-                          </strong>{" "}
-                          como recebedor — é o titular da conta oficial de recebimento da
-                          Certidão de Objeto e Pé.{" "}
-
-                          {data.confirmacaoAutomatica
-                            ? "A confirmação é automática: assim que o Pix cair, esta página muda para “Pagamento confirmado” em poucos segundos."
-                            : "Após pagar, envie o comprovante por e-mail para que nossa equipe confirme o pedido."}
-                        </p>
-                        {!data.confirmacaoAutomatica && (
-                          <a
-                            href={`mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent(`Pedido ${data.protocolo}`)}`}
-                            
-                            
-                            className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-input px-5 py-3 text-sm font-semibold transition-colors hover:bg-secondary"
-                          >
-                            <MessageCircle className="h-4 w-4 text-accent" />
-                            Enviar comprovante pelo e-mail
-                          </a>
-                        )}
-                      </div>
-                    ) : null}
-
-                    <div className="mt-6 rounded-2xl border border-input p-5">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                          Opção 2
-                        </span>
-                      </div>
-                      <h3 className="mt-2 text-base font-bold">
-                        Cartão de crédito em até 3x
-                      </h3>
-                      <p className="mt-1 text-sm font-semibold text-foreground">
-                        3x de {formatarBRL(Math.ceil(data.valorCentavos / 3))} no cartão
-                      </p>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        Parcele em até 3 vezes em ambiente seguro. A confirmação é automática:
-                        assim que o pagamento for aprovado, esta página muda para “Pagamento
-                        confirmado”.
-                      </p>
-                      <a
-                        href={data.checkoutUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => trackPaymentStart(data.protocolo, "cartao", data.valorCentavos)}
-                        className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-4 text-sm font-bold text-primary-foreground transition-opacity hover:opacity-90"
-                      >
-                        Pagar em até 3x no cartão
-                      </a>
-                      <p className="mt-3 text-xs text-muted-foreground">
-                        Você será levado ao ambiente de pagamento seguro. Em caso de dúvida, fale
-                        com nossa equipe por e-mail.
-                      </p>
-                    </div>
-
-                    <SelosPagamento className="mt-6" />
-
-
-                    <a
-                      href={`mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent(`Pedido ${data.protocolo}`)}`}
-                      
-                      
-                      className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full border border-input px-5 py-3 text-sm font-semibold transition-colors hover:bg-secondary"
-                    >
-                      <MessageCircle className="h-4 w-4 text-accent" />
-                      Falar pelo e-mail
-                    </a>
-                    <AlternativasContato className="mt-3" />
-                  </>
-                ) : (
                 <>
                 <div className="mt-4 rounded-2xl border-2 border-accent/60 bg-accent/5 p-5">
-                  <div className="flex items-center gap-2">
-                    <span className="inline-flex items-center rounded-full bg-accent px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-accent-foreground">
-                      Recomendado
-                    </span>
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Opção 1
-                    </span>
-                  </div>
-                  <h3 className="mt-2 text-base font-bold">
+                  <h3 className="text-base font-bold">
                     Pague por Pix — {formatarBRL(data.valorCentavos)}
                   </h3>
                   <p className="mt-1 text-sm text-muted-foreground">
@@ -614,32 +456,6 @@ function PedidoPage() {
                   )}
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-input p-5">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      Opção 2
-                    </span>
-                  </div>
-                  <h3 className="mt-2 text-base font-bold">Prefere pagar com cartão?</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Pagamento com cartão indisponível no momento. Você pode tentar de novo ou
-                    falar com a nossa equipe — resolvemos em minutos.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={tentarNovamente}
-                    disabled={gerando}
-                    className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-xs font-bold text-primary-foreground disabled:opacity-60"
-                  >
-                    {gerando ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                    {gerando ? "Gerando link..." : "Tentar novamente"}
-                  </button>
-                  {falhouLink && (
-                    <p className="mt-2 text-xs text-destructive">
-                      Ainda não foi possível gerar o link. Use o Pix acima ou fale com a equipe.
-                    </p>
-                  )}
-                </div>
 
                 <SelosPagamento className="mt-6" />
 
@@ -655,7 +471,6 @@ function PedidoPage() {
                 </a>
                 <AlternativasContato className="mt-3" />
                 </>
-                )}
               </section>
               )}
             </div>

@@ -39,8 +39,7 @@ function mensagem(l: { nome: string | null; protocolo: string; valorCentavos: nu
   const nome = l.nome?.trim().split(/\s+/)[0] || "tudo bem";
   return (
     `Olá, ${nome}! Tudo bem? Sou da equipe da Certidão de Objeto e Pé.\n\n` +
-    `Vi que você havia solicitado a certidão do seu processo. Como sabemos que nem sempre dá para pagar à vista, ` +
-    `agora você pode *parcelar em até 3x de ${formatarBRL(Math.ceil(l.valorCentavos / 3))} no cartão*, ou pagar via Pix.\n\n` +
+    `Vi que você havia solicitado a certidão do seu processo e o pagamento de *${formatarBRL(l.valorCentavos)} por Pix* não foi concluído.\n\n` +
     `Seu pedido continua salvo, é só abrir o link que ele é reativado com os mesmos dados: ${linkDoPedido(l.protocolo)}\n\n` +
     `Se ainda precisar da certidão para regularizar seu processo/cadastro, é só me responder aqui que eu te ajudo!`
   );
@@ -112,7 +111,7 @@ function ReativacaoPage() {
             <h1 className="font-display text-2xl font-extrabold sm:text-3xl">Reativação (dias 5 e 10)</h1>
             <p className="mt-2 max-w-3xl text-sm text-muted-foreground">
               Clientes que fizeram o pedido e não pagaram (há mais de 3 dias). Ao abrir o link, o
-              mesmo pedido é reativado com Pix novo e cartão em até 3x. Pagou, entra na fila de
+              mesmo pedido é reativado com um Pix novo. Pagou, entra na fila de
               entregas automaticamente. O e-mail sai sozinho nos dias 5 e 10 de todo mês, às 9h30,
               para quem fez o pedido nos últimos 30 dias.
             </p>

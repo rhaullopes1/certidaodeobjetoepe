@@ -8,7 +8,6 @@ import {
   criarPedidoNoBanco,
   buscarPedidoPorProtocolo,
   reenviarEmailPedidoNoBanco,
-  regerarCobrancaDoPedido,
 } from "./pedidos.server";
 
 export const criarPedido = createServerFn({ method: "POST" })
@@ -21,11 +20,6 @@ export const consultarPedido = createServerFn({ method: "POST" })
   )
   .handler(async ({ data }) => buscarPedidoPorProtocolo(data.protocolo));
 
-export const regerarCobranca = createServerFn({ method: "POST" })
-  .validator((data: unknown) =>
-    z.object({ protocolo: z.string().trim().min(6).max(40) }).parse(data),
-  )
-  .handler(async ({ data }) => regerarCobrancaDoPedido(data.protocolo));
 
 export const reenviarEmailPedido = createServerFn({ method: "POST" })
   .validator((data: unknown) =>
@@ -50,7 +44,6 @@ export type PedidoDoCliente = {
   pixCopiaECola: string;
   pixQrCodeUrl: string | null;
   pixExpiraEm: string | null;
-  checkoutUrl: string | null;
 };
 
 /** Histórico do cliente logado. A RLS garante que só retornam pedidos da própria conta. */
@@ -82,7 +75,7 @@ export const meusPedidos = createServerFn({ method: "GET" })
 
       .from("pedidos")
       .select(
-        "protocolo, numero_processo, nome_parte, quantidade, valor_centavos, status, created_at, pago_em, pix_codigo, pix_qrcode_url, pix_expira_em, checkout_url, reativado_em",
+        "protocolo, numero_processo, nome_parte, quantidade, valor_centavos, status, created_at, pago_em, pix_codigo, pix_qrcode_url, pix_expira_em, reativado_em",
       )
       .eq("user_id", context.userId)
       .order("created_at", { ascending: false })
@@ -108,7 +101,6 @@ export const meusPedidos = createServerFn({ method: "GET" })
         pagoEm: row.pago_em,
         pixQrCodeUrl: row.pix_qrcode_url,
         pixExpiraEm: row.pix_expira_em,
-        checkoutUrl: row.checkout_url ?? null,
         pixCopiaECola:
           row.pix_codigo ??
           gerarPixCopiaECola({

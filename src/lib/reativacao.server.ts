@@ -109,7 +109,6 @@ export async function enviarEmailsReativacao(limite = 300) {
           protocolo: r.protocolo,
           processo: r.numero_processo,
           valor: formatarBRL(r.valor_centavos),
-          parcela: formatarBRL(Math.ceil(r.valor_centavos / 3)),
           url: `https://certidaodeobjetoepe.org/pedido/${r.protocolo}`,
         },
       });

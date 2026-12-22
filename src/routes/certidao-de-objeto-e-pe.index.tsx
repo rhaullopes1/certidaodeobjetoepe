@@ -179,7 +179,7 @@ function EstadosHub() {
             <ol className="mt-4 space-y-2 text-sm leading-relaxed text-muted-foreground">
               <li>1. Informe o número do processo — o sistema identifica tribunal, estado e comarca.</li>
               <li>2. Complete nome, CPF, e-mail e WhatsApp e receba o resumo do pedido.</li>
-              <li>3. Pague por Pix ou cartão e acompanhe o protocolo pelo site.</li>
+              <li>3. Pague por Pix e acompanhe o protocolo pelo site.</li>
               <li>4. Receba a certidão digital com código de autenticidade do tribunal.</li>
             </ol>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">

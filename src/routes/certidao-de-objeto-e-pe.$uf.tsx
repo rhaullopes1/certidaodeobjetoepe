@@ -261,7 +261,7 @@ function EstadoPageGenerica() {
                 {[
                   `Envie o número do processo, o nome completo e o CPF da parte envolvida.`,
                   `Confirmamos a comarca e a vara responsável no ${e.tribunal} e geramos seu protocolo.`,
-                  `Você paga com Pix ou cartão e acompanha o andamento pelo site e por e-mail.`,
+                  `Você paga por Pix e acompanha o andamento pelo site e por e-mail.`,
                   `A certidão emitida é enviada em formato digital para seu e-mail.`,
                 ].map((passo, i) => (
                   <li key={i} className="flex gap-4">

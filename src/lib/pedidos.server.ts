@@ -34,8 +34,6 @@ export type PedidoResumo = {
   pagoEm: string | null;
   /** True apenas quando o Pix exibido é de um gateway com baixa automática. */
   confirmacaoAutomatica: boolean;
-  /** True quando existe link de cartão (Stripe), que confirma automaticamente. */
-  confirmacaoAutomaticaCartao: boolean;
   /** Preenchido quando o cliente reabriu um pedido cancelado/expirado. */
   reativadoEm: string | null;
   /** Oferta relâmpago ativa: valor cheio anterior e fim da validade. */
@@ -123,7 +121,8 @@ function montar(row: {
     status: row.status,
     criadoEm: row.created_at,
     pixQrCodeUrl: row.pix_qrcode_url ?? null,
-    checkoutUrl: row.checkout_url ?? null,
+    // Somente Pix: links de cartão antigos nunca são exibidos.
+    checkoutUrl: null,
     pagoEm: row.pago_em ?? null,
     reativadoEm: row.reativado_em ?? null,
     ofertaExpiraEm: row.oferta_expira_em ?? null,
@@ -131,7 +130,6 @@ function montar(row: {
     // Pix só é automático quando existe cobrança dinâmica de gateway (Mercado Pago).
     // O Pix fixo atual continua com confirmação manual por comprovante.
     confirmacaoAutomatica: Boolean(row.mercadopago_payment_id),
-    confirmacaoAutomaticaCartao: Boolean(row.checkout_url),
 
     pixCopiaECola:
       row.pix_codigo ??
@@ -488,131 +486,12 @@ function sufixoCobranca(row: PedidoRow & { cobranca_renovada_em?: string | null 
   return partes.length ? partes.join("-") : undefined;
 }
 
-/** Cria o link de pagamento com cartão no Mercado Pago (Checkout Pro). */
-async function gerarCheckoutCartaoMercadoPago(row: PedidoRow): Promise<PedidoRow> {
-  const { temMercadoPago, criarCheckoutCartao } = await import("./mercadopago.server");
-  if (row.checkout_url || !temMercadoPago()) return row;
-  if (row.status !== "aguardando_pagamento") return row;
-
-  try {
-    const cobranca = await criarCheckoutCartao({
-      protocolo: row.protocolo,
-      email: row.email,
-      nome: row.nome_parte ?? undefined,
-      cpf: row.cpf,
-      quantidade: row.quantidade ?? 1,
-      valorCentavos: row.valor_centavos,
-      sufixoIdempotencia: row.mercadopago_payment_id ?? sufixoCobranca(row),
-    });
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: atualizado } = await supabaseAdmin
-      .from("pedidos")
-      .update({
-        checkout_url: cobranca.checkoutUrl,
-        pix_expira_em: cobranca.expiraEm,
-      })
-      .eq("protocolo", row.protocolo)
-      .is("checkout_url", null)
-      .select("*")
-      .maybeSingle();
-    return (atualizado as PedidoRow) ?? row;
-  } catch (e) {
-    console.error("Falha ao criar checkout de cartão no Mercado Pago", e);
-    return row;
-  }
-}
-
-/** Gera as cobranças do pedido: Pix e cartão (Mercado Pago), Stripe como reserva. */
+/** Gera a cobrança do pedido. O recebimento é somente por Pix: nenhum link de cartão é criado. */
 export async function gerarCobranca(entrada: PedidoRow): Promise<PedidoRow> {
-  const comPix = await gerarCobrancaMercadoPago(entrada);
-  const row = await gerarCheckoutCartaoMercadoPago(comPix);
-  const { temStripe, criarCheckout } = await import("./stripe.server");
-  if (row.checkout_url || !temStripe()) return row;
-  try {
-    const cobranca = await criarCheckout({
-      protocolo: row.protocolo,
-      email: row.email,
-      quantidade: row.quantidade ?? 1,
-      valorCentavos: row.valor_centavos,
-    });
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: atualizado } = await supabaseAdmin
-      .from("pedidos")
-      .update({
-        stripe_session_id: cobranca.sessionId,
-        checkout_url: cobranca.checkoutUrl,
-        pix_expira_em: cobranca.expiraEm,
-      })
-      .eq("protocolo", row.protocolo)
-      .select("*")
-      .maybeSingle();
-    return (atualizado as PedidoRow) ?? row;
-  } catch (e) {
-    console.error("Falha ao criar cobrança na Stripe", e);
-    await registrarAlertaCheckout(row, e);
-    return row;
-  }
+  return gerarCobrancaMercadoPago(entrada);
 }
 
-/**
- * Registra no histórico do pedido (visível no painel) quando o link de
- * pagamento não pôde ser gerado — a equipe age no mesmo dia.
- * Só grava um alerta a cada 6 horas para não poluir a linha do tempo.
- */
-async function registrarAlertaCheckout(row: PedidoRow, erro: unknown) {
-  const pedidoId = row.id;
-  if (!pedidoId) return;
-  try {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const desde = new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString();
-    const { data: recente } = await supabaseAdmin
-      .from("pedido_andamentos")
-      .select("id")
-      .eq("pedido_id", pedidoId)
-      .gte("created_at", desde)
-      .like("observacao", "[ALERTA] Link de pagamento%")
-      .limit(1);
-    if (recente?.length) return;
 
-    await supabaseAdmin.from("pedido_andamentos").insert({
-      pedido_id: pedidoId,
-      status: row.status,
-      observacao: `[ALERTA] Link de pagamento não gerado — ${
-        erro instanceof Error ? erro.message : "erro desconhecido"
-      }. Verifique a configuração de pagamentos e reenvie o link ao cliente.`,
-    });
-  } catch (e) {
-    console.error("Falha ao registrar alerta de checkout", e);
-  }
-}
-
-/**
- * Descarta a sessão atual e gera um novo link de pagamento.
- * Usado pelo botão "Tentar novamente" na página do pedido.
- */
-export async function regerarCobrancaDoPedido(protocolo: string) {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const { data: row } = await supabaseAdmin
-    .from("pedidos")
-    .select("*")
-    .eq("protocolo", protocolo.toUpperCase())
-    .maybeSingle();
-
-  if (!row) return null;
-  if (row.status !== "aguardando_pagamento") return montar(row as PedidoRow);
-
-  await supabaseAdmin
-    .from("pedidos")
-    .update({ stripe_session_id: null, checkout_url: null, pix_expira_em: null })
-    .eq("protocolo", row.protocolo);
-
-  const atualizado = await gerarCobranca({
-    ...(row as PedidoRow),
-    stripe_session_id: null,
-    checkout_url: null,
-  });
-  return montar(atualizado);
-}
 
 
 
