@@ -61,13 +61,20 @@ describe("recebimento somente por Pix", () => {
     vi.unstubAllGlobals();
   });
 
-  it("gera apenas a cobrança Pix e nenhum link de cartão", async () => {
-    await gerarCobranca(pedido);
+  it.each([
+    [1, 24780],
+    [2, 34780],
+    [3, 44780],
+  ])("cobra %i certidão(ões) por Pix pelo total de %i centavos", async (quantidade, valorCentavos) => {
+    await gerarCobranca({ ...pedido, quantidade, valor_centavos: valorCentavos });
 
     expect(fetchMock).toHaveBeenCalledOnce();
     const [url, init] = fetchMock.mock.calls[0] as [string, RequestInit];
     expect(url).toBe("https://api.mercadopago.com/v1/payments");
-    expect(JSON.parse(String(init.body))).toMatchObject({ payment_method_id: "pix" });
+    expect(JSON.parse(String(init.body))).toMatchObject({
+      payment_method_id: "pix",
+      transaction_amount: valorCentavos / 100,
+    });
 
     const gravado = atualizar.mock.calls.map((c) => c[0] as Record<string, unknown>);
     expect(gravado).toHaveLength(1);
