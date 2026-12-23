@@ -11,6 +11,18 @@ async function exigirEquipe(context: { supabase: any; userId: string }) {
   if (error || !data?.length) throw new Error("Acesso restrito à equipe.");
 }
 
+/** Envio a clientes (agora ou agendado) é exclusivo de administradores. */
+async function exigirAdmin(context: { supabase: any; userId: string }) {
+  const { data, error } = await context.supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id", context.userId)
+    .eq("role", "admin");
+  if (error || !data?.length) {
+    throw new Error("Somente administradores podem enviar ou agendar campanhas.");
+  }
+}
+
 /** Dispara o e-mail de boas-vindas do próprio usuário logado (uma única vez). */
 export const dispararBoasVindas = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -62,9 +74,9 @@ export const testarBoasVindas = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await exigirEquipe(context);
-    const emailDaConta = (context.claims as { email?: string } | undefined)?.email?.trim();
-    if (!emailDaConta) throw new Error("Conta sem e-mail confirmado.");
-    if (data.email.trim().toLowerCase() !== emailDaConta.toLowerCase()) {
+    const { emailDeTesteDaConta } = await import("./email-comprovado.server");
+    const emailDaConta = await emailDeTesteDaConta(context.userId);
+    if (data.email.trim().toLowerCase() !== emailDaConta) {
       throw new Error("O teste só pode ser enviado para o e-mail da sua própria conta.");
     }
     const { enviarBoasVindasTeste } = await import("./emails.server");
@@ -87,6 +99,7 @@ export const salvarCampanhaFn = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await exigirEquipe(context);
+    if (data.status === "agendado") await exigirAdmin(context);
     const { salvarCampanha } = await import("./emails.server");
     return salvarCampanha(data);
   });
@@ -104,7 +117,7 @@ export const enviarCampanhaAgora = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .validator((data: unknown) => z.object({ id: z.string().uuid() }).parse(data))
   .handler(async ({ data, context }) => {
-    await exigirEquipe(context);
+    await exigirAdmin(context);
     const { processarCampanha } = await import("./emails.server");
     return processarCampanha(data.id);
   });

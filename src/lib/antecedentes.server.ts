@@ -224,7 +224,7 @@ async function marcarFalha(
   );
 }
 
-/** Entrega a certidão por e-mail e WhatsApp, cada canal só uma vez. */
+/** Entrega a certidão somente no e-mail comprovado da conta, uma única vez. */
 async function enviarEntrega(
   pedido: PedidoAntecedentes,
   linha: Record<string, unknown>,
@@ -238,7 +238,7 @@ async function enviarEntrega(
   const mensagem = (linha["mensagem"] as string | null) ?? null;
 
   let email = Boolean(linha["email_enviado_em"]);
-  let whatsapp = Boolean(linha["whatsapp_enviado_em"]);
+  const whatsapp = Boolean(linha["whatsapp_enviado_em"]);
 
   if (!email && pedido.email) {
     try {
@@ -269,39 +269,8 @@ async function enviarEntrega(
     }
   }
 
-  if (!whatsapp && pedido.whatsapp) {
-    try {
-      const { enviarTextoWhatsapp, paraE164Brasil } = await import(
-        "./antecedentes.whatsapp.server"
-      );
-      const texto = [
-        `Olá${pedido.nome_parte ? `, ${pedido.nome_parte.split(" ")[0]}` : ""}! Sua Certidão de Antecedentes Criminais Federal está pronta.`,
-        numero ? `Número da certidão: ${numero}` : null,
-        validade ? `Válida até: ${validade}` : null,
-        pdf ? `PDF da certidão: ${pdf}` : null,
-        `Acompanhe o pedido ${pedido.protocolo} em ${link}`,
-      ]
-        .filter(Boolean)
-        .join("\n");
-
-      const envio = await enviarTextoWhatsapp(paraE164Brasil(pedido.whatsapp), texto);
-      if (envio.configurado && envio.ok) {
-        whatsapp = true;
-        await supabaseAdmin
-          .from("emissoes_antecedentes")
-          .update({ whatsapp_enviado_em: new Date().toISOString() })
-          .eq("pedido_id", pedido.id);
-      } else if (!envio.configurado) {
-        await registrarAndamento(
-          pedido.id,
-          "Certidão pronta — envio por WhatsApp pendente.",
-          "WhatsApp automático não configurado: enviar manualmente pelo painel.",
-        );
-      }
-    } catch (e) {
-      console.error("Falha ao enviar WhatsApp da certidão de antecedentes", e);
-    }
-  }
+  // O resultado nunca é enviado ao WhatsApp digitado no formulário: o número
+  // não é comprovado, então a certidão só vai para o e-mail verificado da conta.
 
   // Pedidos pagos antigos passam a emitido. Consultas gratuitas mantêm o status
   // `gratuito` (fora da fila de entregas e da receita); a conclusão fica em

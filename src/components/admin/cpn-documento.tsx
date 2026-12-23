@@ -4,7 +4,8 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { ExternalLink, FileUp, Loader2, ShieldAlert } from "lucide-react";
 import { STATUS_AUTENTICIDADE, type StatusAutenticidade } from "@/lib/cpn-documento";
-import { conferirAutenticidade, linkDocumentoOficial, receberDocumentoOficial } from "@/lib/cpn.functions";
+import { conferirAutenticidade, receberDocumentoOficial } from "@/lib/cpn.functions";
+import { supabase } from "@/integrations/supabase/client";
 
 export const AUTENTICIDADE_TJSP = "https://eproc1g-consulta.tjsp.jus.br/eproc/externo_controlador.php?acao=consulta_autenticidade_certidao_narratoria";
 
@@ -45,7 +46,6 @@ export function DocumentoOficial({ op }: { op: OpDoc }) {
   const qc = useQueryClient();
   const receberFn = useServerFn(receberDocumentoOficial);
   const conferirFn = useServerFn(conferirAutenticidade);
-  const linkFn = useServerFn(linkDocumentoOficial);
   const [arquivo, setArquivo] = useState<File | null>(null);
   const [origem, setOrigem] = useState("eproc TJSP — botão Certidão Narratória");
   const [num, setNum] = useState(op.documento_numero_certidao ?? "");
@@ -61,7 +61,18 @@ export function DocumentoOficial({ op }: { op: OpDoc }) {
     onSuccess: () => { toast.success("Conferência registrada"); atualizar(); },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Falha"),
   });
-  const abrir = async () => { try { window.open((await linkFn({ data: { operacaoId: op.id } })).url, "_blank", "noopener"); } catch (e) { toast.error(e instanceof Error ? e.message : "Falha"); } };
+  // O PDF é lido com a sessão de quem está logado: a permissão da equipe é
+  // conferida a cada abertura e nenhum link compartilhável é criado.
+  const abrir = async () => {
+    try {
+      if (!op.documento_caminho) throw new Error("Sem documento.");
+      const { data: pdf, error } = await supabase.storage.from("cpn-documentos").download(op.documento_caminho);
+      if (error || !pdf) throw new Error("Não foi possível abrir o documento.");
+      const url = URL.createObjectURL(new Blob([pdf], { type: "application/pdf" }));
+      window.open(url, "_blank", "noopener");
+      setTimeout(() => URL.revokeObjectURL(url), 60_000);
+    } catch (e) { toast.error(e instanceof Error ? e.message : "Falha"); }
+  };
   const input = "h-9 rounded-lg border border-input bg-background px-2 text-sm";
 
   if (!op.documento_caminho) {

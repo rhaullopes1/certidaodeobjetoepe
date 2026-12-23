@@ -88,9 +88,9 @@ export const enviarEmailTeste = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     await exigirEquipe(context);
-    const emailDaConta = (context.claims as { email?: string } | undefined)?.email?.trim();
-    if (!emailDaConta) throw new Error("Conta sem e-mail confirmado.");
-    if (data.email.trim().toLowerCase() !== emailDaConta.toLowerCase()) {
+    const { emailDeTesteDaConta } = await import("./email-comprovado.server");
+    const emailDaConta = await emailDeTesteDaConta(context.userId);
+    if (data.email.trim().toLowerCase() !== emailDaConta) {
       throw new Error("O teste só pode ser enviado para o e-mail da sua própria conta.");
     }
     const { enviarTeste } = await import("./recuperacao.server");

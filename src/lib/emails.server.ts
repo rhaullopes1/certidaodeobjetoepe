@@ -295,13 +295,16 @@ export async function processarCampanha(campanhaId: string) {
         email_cliente: dest.email,
       };
       try {
+        const { assinaturaRastreio } = await import("./rastreio-email.server");
+        const assinatura = await assinaturaRastreio(dest.id);
+        const sufixo = assinatura ? `?s=${assinatura}` : "";
         const resultado = await sendTemplateEmail("campanha-semanal", dest.email, {
           idempotencyKey: `campanha-${campanhaId}-${dest.id}`,
           templateData: {
             assunto: aplicarVariaveisCliente(campanha.assunto, vars),
             corpo: aplicarVariaveisCliente(campanha.conteudo_html, vars),
-            pixelUrl: `${SITE_URL}/api/public/e/open/${dest.id}`,
-            ctaUrl: `${SITE_URL}/api/public/e/click/${dest.id}`,
+            pixelUrl: `${SITE_URL}/api/public/e/open/${dest.id}${sufixo}`,
+            ctaUrl: `${SITE_URL}/api/public/e/click/${dest.id}${sufixo}`,
             ctaTexto: "Solicitar certidão",
           },
         });

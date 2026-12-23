@@ -11,9 +11,13 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export const Route = createFileRoute("/api/public/e/open/$id")({
   server: {
     handlers: {
-      GET: async ({ params }) => {
+      GET: async ({ params, request }) => {
         if (UUID.test(params.id)) {
           try {
+            // Só conta a abertura quando o link traz a assinatura gerada no envio.
+            const { rastreioValido } = await import("@/lib/rastreio-email.server");
+            const assinatura = new URL(request.url).searchParams.get("s");
+            if (!(await rastreioValido(params.id, assinatura))) throw new Error("assinatura inválida");
             const { registrarAbertura } = await import("@/lib/emails.server");
             await registrarAbertura(params.id);
           } catch (e) {

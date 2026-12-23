@@ -9,6 +9,10 @@ export const Route = createFileRoute("/api/public/e/click/$id")({
       GET: async ({ params, request }) => {
         if (UUID.test(params.id)) {
           try {
+            // Só conta o clique quando o link traz a assinatura gerada no envio.
+            const { rastreioValido } = await import("@/lib/rastreio-email.server");
+            const assinatura = new URL(request.url).searchParams.get("s");
+            if (!(await rastreioValido(params.id, assinatura))) throw new Error("assinatura inválida");
             const { registrarClique } = await import("@/lib/emails.server");
             await registrarClique(params.id);
           } catch (e) {

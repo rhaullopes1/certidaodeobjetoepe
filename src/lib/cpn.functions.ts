@@ -472,17 +472,3 @@ export const conferirAutenticidade = createServerFn({ method: "POST" })
       detalhes: { numero_certidao: data.numeroCertidao, codigo_seguranca: data.codigoSeguranca, observacao: data.observacao, conferido_em: agora, meio: "consulta pública oficial (operador)" } });
     return { ok: true };
   });
-
-/** Link temporário para abrir o PDF oficial armazenado. */
-export const linkDocumentoOficial = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator((i: { operacaoId: string }) => ({ operacaoId: String(i.operacaoId) }))
-  .handler(async ({ data, context }) => {
-    const { supabase, userId } = context;
-    await exigirEquipe(supabase, userId);
-    const { data: op } = await supabase.from("cpn_operacoes").select("documento_caminho").eq("id", data.operacaoId).maybeSingle();
-    if (!op?.documento_caminho) throw new Error("Sem documento.");
-    const { data: s } = await supabase.storage.from("cpn-documentos").createSignedUrl(op.documento_caminho, 60);
-    if (!s?.signedUrl) throw new Error("Não foi possível abrir o documento.");
-    return { url: s.signedUrl };
-  });
