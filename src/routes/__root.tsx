@@ -20,6 +20,7 @@ import efficiencyOg from "@/assets/efficiency/og.jpg.asset.json";
 
 const URL_PORTAL_OPERACIONAL = "https://operacao.flydox.net";
 const IMAGEM_PORTAL_OPERACIONAL = `${URL_PORTAL_OPERACIONAL}${efficiencyOg.url}`;
+const GOOGLE_ADS_TAG_URL = "https://www.googletagmanager.com/gtag/js?id=AW-18411209847";
 
 function NotFoundComponent() {
   return (
