@@ -14,9 +14,6 @@ import {
 } from "lucide-react";
 import { consultarPedido, consultarStatusReserva } from "@/lib/pedidos.functions";
 import {
-  
-  PIX,
-  PIX_DINAMICO,
   statusPedido,
   formatarBRL,
   EMAIL_CONTATO,
@@ -432,13 +429,6 @@ function PedidoPage() {
                   </button>
 {data.confirmacaoAutomatica && (<PixLive className="mt-2.5" estado={isRefetchError ? "erro" : "aguardando"} />)}
                   <p className="mt-3 text-xs text-muted-foreground">
-                    No seu banco aparecerá{" "}
-                    <strong className="font-semibold text-foreground">
-                      {data.confirmacaoAutomatica ? PIX_DINAMICO.nome : PIX.nome}
-                    </strong>{" "}
-                    como recebedor — é o titular da conta oficial de recebimento da Certidão de
-                    Objeto e Pé.{" "}
-
                     {data.confirmacaoAutomatica
                       ? "A confirmação é automática: assim que o Pix cair, esta página muda para “Pagamento confirmado” em poucos segundos."
                       : "Após pagar, envie o comprovante por e-mail para que nossa equipe confirme o pedido."}
