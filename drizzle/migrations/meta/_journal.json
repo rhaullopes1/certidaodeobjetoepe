@@ -288,6 +288,13 @@
       "when": 1798029332752,
       "tag": "0040_leads_insert_validado",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1798330956678,
+      "tag": "0041_endurecer_operador_auditoria_perfis",
+      "breakpoints": true
     }
   ]
 }

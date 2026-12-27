@@ -1868,6 +1868,13 @@ export type Database = {
           nome: string
         }[]
       }
+      nomes_da_equipe: {
+        Args: { p_ids: string[] }
+        Returns: {
+          id: string
+          nome: string
+        }[]
+      }
       operador_anexos: {
         Args: { p_atribuicao: string }
         Returns: {
