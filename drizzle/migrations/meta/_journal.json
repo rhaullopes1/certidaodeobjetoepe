@@ -295,6 +295,13 @@
       "when": 1798330956678,
       "tag": "0041_endurecer_operador_auditoria_perfis",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1798331081428,
+      "tag": "0042_proteger_pedido_staff_emitida",
+      "breakpoints": true
     }
   ]
 }

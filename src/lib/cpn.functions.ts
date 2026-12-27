@@ -303,7 +303,7 @@ export const historicoRotaCpn = createServerFn({ method: "POST" })
       .in("acao", ["homologar_rota", "manter_verificar_rota", "solicitar_revisao_rota", "verificar_rota", "revisar_rota"])
       .order("created_at", { ascending: false }).limit(50);
     const ids = [...new Set((logs ?? []).map((l) => l.operador_id))];
-    const { data: perfis } = ids.length ? await supabase.from("profiles").select("id, nome").in("id", ids) : { data: [] };
+    const { data: perfis } = ids.length ? await supabase.rpc("nomes_da_equipe", { p_ids: ids }) : { data: [] };
     const nome = new Map((perfis ?? []).map((p) => [p.id, p.nome]));
     return (logs ?? []).map((l) => ({ ...l, operador: nome.get(l.operador_id) ?? "Equipe" }));
   });
@@ -332,7 +332,7 @@ export const filaVerificacaoCpn = createServerFn({ method: "GET" })
       .select(`${COLS_ROTA}, tipo_certidao, prazo, custo, forma_entrega, cnj_tribunais(sigla, nome)`)
       .eq("ativo", true);
     const ids = [...new Set((data ?? []).flatMap((r) => [r.responsavel_id, r.verificado_por]).filter((x): x is string => Boolean(x)))];
-    const { data: perfis } = ids.length ? await supabase.from("profiles").select("id, nome").in("id", ids) : { data: [] };
+    const { data: perfis } = ids.length ? await supabase.rpc("nomes_da_equipe", { p_ids: ids }) : { data: [] };
     const nome = new Map((perfis ?? []).map((p) => [p.id, p.nome]));
     const ordem = { revisar: 0, pendente: 1, verificada: 2 } as Record<string, number>;
     const itens = (data ?? [])

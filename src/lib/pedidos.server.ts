@@ -1,3 +1,4 @@
+import { chaveReenvioEmail } from "./pedidos-reenvio";
 import { PIX, precoCentavos, formatarBRL, DIAS_PARA_EXPIRAR, EMAIL_CONTATO } from "./site";
 
 import { gerarPixCopiaECola } from "./pix";
@@ -702,7 +703,7 @@ export async function reenviarEmailPedidoNoBanco(protocolo: string, email: strin
     : [];
   const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
   await sendTemplateEmail("pedido-confirmacao", row.email, {
-    idempotencyKey: `pedido-reenvio-${row.protocolo}-${Date.now()}`,
+    idempotencyKey: chaveReenvioEmail(row.protocolo, Date.now()),
     replyTo: EMAIL_CONTATO,
     templateData: {
       protocolo: row.protocolo,

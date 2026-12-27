@@ -267,9 +267,10 @@ export const devolverOperacaoAdmin = createServerFn({ method: "POST" })
       .update({ status_operacao: "devolvido", devolvido_em: new Date().toISOString(), observacao_admin: data.observacao?.trim() || null })
       .eq("id", data.id)
       .is("validado_em", null)
+      .neq("status_operacao", "devolvido")
       .select("pedido_id")
       .maybeSingle();
-    if (error || !a) throw new Error(error?.message ?? "Atribuição não encontrada.");
+    if (error || !a) throw new Error(error?.message ?? "Atribuição não encontrada ou já recolhida.");
     // O texto da administração fica só em observacao_interna (nunca chega ao operador).
     await auditar(context, a.pedido_id, "devolvido", "Recolhido pela administração", data.observacao?.trim() || null);
     return { ok: true };
