@@ -1,4 +1,5 @@
 import { chaveReenvioEmail } from "./pedidos-reenvio";
+import { podeEnviarEmailDoPedido } from "./email-pedido-regra";
 import { PIX, precoCentavos, formatarBRL, DIAS_PARA_EXPIRAR, EMAIL_CONTATO } from "./site";
 
 import { gerarPixCopiaECola } from "./pix";
@@ -357,7 +358,12 @@ export async function criarPedidoNoBanco(data: PedidoInput): Promise<PedidoResum
   }
 
   const resumo = montar(await gerarCobranca(row));
-  await enviarConfirmacaoPorEmail(resumo, certidoes);
+  // Só confirma por e-mail para endereço comprovado (conta Google com o mesmo e-mail).
+  const { emailComprovadoDaConta } = await import("./email-comprovado.server");
+  const emailComprovado = await emailComprovadoDaConta(usuarioAtual);
+  if (podeEnviarEmailDoPedido({ emailPedido: resumo.email, emailComprovado })) {
+    await enviarConfirmacaoPorEmail(resumo, certidoes);
+  }
   await enviarNotificacaoAdmin(resumo, certidoes);
   return resumo;
 }
@@ -695,7 +701,18 @@ export async function reenviarEmailPedidoNoBanco(protocolo: string, email: strin
 
   if (!row || row.email.toLowerCase() !== email.trim().toLowerCase()) {
     // Não revelamos se o protocolo existe — resposta genérica.
-    return { enviado: false };
+    return { enviado: false, motivo: null };
+  }
+
+  // Reenvio só para endereço comprovado: pagamento confirmado ou conta Google com o mesmo e-mail.
+  const { emailComprovadoDaConta } = await import("./email-comprovado.server");
+  // Pago de verdade: data de pagamento E etapa posterior ao pagamento (uma marcação desfeita não vale).
+  const pagoEm = ["pago", "em_analise", "protocolado", "emitida", "emitido"].includes(row.status) ? row.pago_em : null;
+  const emailComprovado = pagoEm
+    ? null
+    : await emailComprovadoDaConta(await usuarioOpcionalDaRequisicao().catch(() => null));
+  if (!podeEnviarEmailDoPedido({ emailPedido: row.email, emailComprovado, pagoEm })) {
+    return { enviado: false, motivo: "email_nao_comprovado" as const };
   }
 
   const certidoes = Array.isArray(row.certidoes)
@@ -713,7 +730,7 @@ export async function reenviarEmailPedidoNoBanco(protocolo: string, email: strin
       url: `https://certidaodeobjetoepe.org/pedido/${row.protocolo}`,
     },
   });
-  return { enviado: true };
+  return { enviado: true, motivo: null };
 }
 
 /**

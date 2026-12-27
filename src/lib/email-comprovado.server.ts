@@ -10,3 +10,16 @@ export async function emailDeTesteDaConta(userId: string): Promise<string> {
   }
   return email;
 }
+
+/** E-mail comprovado pelo Google de uma conta; null quando não há comprovação. */
+export async function emailComprovadoDaConta(userId: string | null): Promise<string | null> {
+  if (!userId) return null;
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data, error } = await supabaseAdmin.auth.admin.getUserById(userId);
+    return error || !data?.user ? null : emailComprovadoPorGoogle(data.user);
+  } catch (e) {
+    console.error("Falha ao conferir e-mail comprovado", e);
+    return null;
+  }
+}

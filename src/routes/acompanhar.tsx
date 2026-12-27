@@ -66,13 +66,15 @@ function AcompanharPage() {
     setReenviando(true);
     setReenvioStatus(null);
     try {
-      const { enviado } = await reenviar({
+      const { enviado, motivo } = await reenviar({
         data: { protocolo: pedido.protocolo, email: pedido.email },
       });
       setReenvioStatus(
         enviado
           ? `Link reenviado para ${pedido.email}.`
-          : "Não foi possível reenviar agora. Tente novamente.",
+          : motivo === "email_nao_comprovado"
+            ? "Por segurança, o reenvio é feito após o pagamento ou entrando com o Google no e-mail do pedido."
+            : "Não foi possível reenviar agora. Tente novamente.",
       );
     } catch {
       setReenvioStatus("Não foi possível reenviar agora. Tente novamente.");
