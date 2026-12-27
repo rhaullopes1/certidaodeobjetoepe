@@ -24,17 +24,17 @@ export const Route = createFileRoute("/solicitar")({
   component: Solicitar,
   head: () => ({
     meta: [
-      { title: "Solicitar Certidão de Objeto e Pé | Pedido Online" },
+      { title: "Solicitar Certidão de Objeto e Pé Online | Assessoria" },
       {
         name: "description",
         content:
-          "Informe o número de um ou mais processos, os dados de quem está no processo e envie seu pedido de Certidão de Objeto e Pé em poucos minutos.",
+          "Solicite sua Certidão de Objeto e Pé online com assessoria. Envie os dados do processo e conte com nossa equipe para solicitar ao tribunal e acompanhar a emissão.",
       },
-      { property: "og:title", content: "Solicitar Certidão de Objeto e Pé Online" },
+      { property: "og:title", content: "Solicitar Certidão de Objeto e Pé Online | Assessoria" },
       {
         property: "og:description",
         content:
-          "Pedido online em poucos minutos: vários processos no mesmo pedido, reconhecimento automático do tribunal e protocolo na hora.",
+          "Solicite sua Certidão de Objeto e Pé online com assessoria. Envie os dados do processo e conte com nossa equipe para solicitar ao tribunal e acompanhar a emissão.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
