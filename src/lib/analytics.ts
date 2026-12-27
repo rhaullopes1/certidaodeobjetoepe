@@ -42,6 +42,11 @@ function once(key: string, run: () => void): void {
 }
 
 /** Evento de início de solicitação (abertura do formulário). */
+export function trackPageView(pathname: string): void {
+  withGtag((gtag) => gtag("event", "page_view", { page_path: pathname }));
+}
+
+/** Evento de início de solicitação (abertura do formulário). */
 export function trackBeginCheckout(): void {
   once("ga_begin_checkout", () => {
     withGtag((gtag) =>

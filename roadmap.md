@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Melhorar INP da home adiando somente o Google Ads externo; navegação e fila de conversões validadas
+
 - [x] Criar acesso do operador thiago@certidaodeobjetoepe.org com papel de operação, fila de entrega em tempo real e ferramentas de operação
 - [x] Manter o banco acessível 24h (rotina interna de manutenção + heartbeat verificado)
 - [x] Adicionar página de conexão de agentes, link visível e validar instruções e cópia em computador/celular

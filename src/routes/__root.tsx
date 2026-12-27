@@ -17,10 +17,11 @@ import { PWA } from "@/components/site/pwa";
 import { resolverBranding, rotaPermitidaNoPortal } from "@/lib/branding";
 import { hostAtual } from "@/lib/host-atual";
 import efficiencyOg from "@/assets/efficiency/og.jpg.asset.json";
+import { GOOGLE_ADS_BOOTSTRAP } from "@/lib/google-ads-loading";
+import { trackPageView } from "@/lib/analytics";
 
 const URL_PORTAL_OPERACIONAL = "https://operacao.flydox.net";
 const IMAGEM_PORTAL_OPERACIONAL = `${URL_PORTAL_OPERACIONAL}${efficiencyOg.url}`;
-const GOOGLE_ADS_TAG_URL = "https://www.googletagmanager.com/gtag/js?id=AW-18411209847";
 
 function NotFoundComponent() {
   return (
@@ -156,12 +157,7 @@ function headComercial() {
     ],
     scripts: [
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=AW-18411209847",
-        async: true,
-      },
-      {
-        children:
-          "window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'AW-18411209847');",
+        children: GOOGLE_ADS_BOOTSTRAP,
       },
       {
         type: "application/ld+json",
@@ -228,16 +224,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function Analytics() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => {
-    const timer = setTimeout(() => {
-      if (typeof window !== "undefined" && "gtag" in window) {
-        (window as unknown as { gtag: (...args: unknown[]) => void }).gtag(
-          "event",
-          "page_view",
-          { page_path: pathname }
-        );
-      }
-    }, 100);
-    return () => clearTimeout(timer);
+    trackPageView(pathname);
   }, [pathname]);
   return null;
 }
