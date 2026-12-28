@@ -302,6 +302,13 @@
       "when": 1798331081428,
       "tag": "0042_proteger_pedido_staff_emitida",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1798488011713,
+      "tag": "0043_regua_recuperacao_5_emails",
+      "breakpoints": true
     }
   ]
 }

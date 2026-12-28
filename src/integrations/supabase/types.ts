@@ -24,6 +24,8 @@ export type Database = {
           etapa_1_em: string | null
           etapa_2_em: string | null
           etapa_3_em: string | null
+          etapa_4_em: string | null
+          etapa_5_em: string | null
           id: string
           link_pagamento: string | null
           pedido_id: string
@@ -45,6 +47,8 @@ export type Database = {
           etapa_1_em?: string | null
           etapa_2_em?: string | null
           etapa_3_em?: string | null
+          etapa_4_em?: string | null
+          etapa_5_em?: string | null
           id?: string
           link_pagamento?: string | null
           pedido_id: string
@@ -65,6 +69,8 @@ export type Database = {
           etapa_1_em?: string | null
           etapa_2_em?: string | null
           etapa_3_em?: string | null
+          etapa_4_em?: string | null
+          etapa_5_em?: string | null
           id?: string
           link_pagamento?: string | null
           pedido_id?: string
