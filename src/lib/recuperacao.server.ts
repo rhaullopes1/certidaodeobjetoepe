@@ -1,8 +1,8 @@
-import { PIX, formatarBRL, DIAS_PARA_EXPIRAR, emailLink } from "./site";
-import { etapaDevida, pedidoEncerrado, STATUS_ANTERIOR, ESPERA_MS } from "./recuperacao-regras";
+import { PIX, formatarBRL, DIAS_PARA_RECUPERACAO, emailLink } from "./site";
+import { etapaDevida, pedidoEncerrado, STATUS_ANTERIOR, STATUS_EM_ANDAMENTO, ESPERA_MS } from "./recuperacao-regras";
 import { gerarPixCopiaECola } from "./pix";
 
-export const ETAPAS = [1, 2, 3] as const;
+export const ETAPAS = [1, 2, 3, 4, 5] as const;
 export type Etapa = (typeof ETAPAS)[number];
 
 /** Espera de cada etapa (etapa 1 após a criação; demais após a etapa anterior). */
@@ -10,6 +10,17 @@ export const ATRASO_MINUTOS: Record<Etapa, number> = {
   1: ESPERA_MS[1] / 60000,
   2: ESPERA_MS[2] / 60000,
   3: ESPERA_MS[3] / 60000,
+  4: ESPERA_MS[4] / 60000,
+  5: ESPERA_MS[5] / 60000,
+};
+
+/** Coluna que registra o envio de cada etapa. */
+export const COLUNA_ETAPA: Record<Etapa, "etapa_1_em" | "etapa_2_em" | "etapa_3_em" | "etapa_4_em" | "etapa_5_em"> = {
+  1: "etapa_1_em",
+  2: "etapa_2_em",
+  3: "etapa_3_em",
+  4: "etapa_4_em",
+  5: "etapa_5_em",
 };
 
 const LOTE = 20;
@@ -32,6 +43,9 @@ export type AbandonedOrderRow = {
   etapa_1_em: string | null;
   etapa_2_em: string | null;
   etapa_3_em: string | null;
+  /** Preenchidas only after the 5-e-mail migration runs. */
+  etapa_4_em?: string | null;
+  etapa_5_em?: string | null;
   recuperado_em: string | null;
   valor_recuperado_centavos: number;
   ultimo_erro: string | null;
@@ -55,7 +69,11 @@ function pixDoPedido(row: { pix_codigo: string | null; valor_centavos: number; p
   );
 }
 
-export function etapaAtual(row: Pick<AbandonedOrderRow, "etapa_1_em" | "etapa_2_em" | "etapa_3_em">) {
+export function etapaAtual(
+  row: Pick<AbandonedOrderRow, "etapa_1_em" | "etapa_2_em" | "etapa_3_em" | "etapa_4_em" | "etapa_5_em">,
+) {
+  if (row.etapa_5_em) return 5;
+  if (row.etapa_4_em) return 4;
   if (row.etapa_3_em) return 3;
   if (row.etapa_2_em) return 2;
   if (row.etapa_1_em) return 1;
@@ -169,7 +187,7 @@ async function sincronizarStatus() {
   const { data: emAndamento } = await db
     .from("abandoned_orders")
     .select("id, pedido_id, valor_total_centavos, status_automacao")
-    .in("status_automacao", ["pendente", "etapa_1_enviada", "etapa_2_enviada", "etapa_3_enviada"])
+    .in("status_automacao", [...STATUS_EM_ANDAMENTO])
     .limit(200);
 
   if (!emAndamento?.length) return;
@@ -288,13 +306,16 @@ export async function enviarEtapa(row: AbandonedOrderRow, etapa: Etapa, marcar =
 
   if (marcar) {
     const agora = new Date().toISOString();
+    const payload: Record<string, string | null> = {
+      status_automacao: `etapa_${etapa}_enviada`,
+      ultimo_erro: null,
+      [COLUNA_ETAPA[etapa]]: agora,
+    };
+    // etapa_4_em/etapa_5_em so existem no banco depois da migracao da regua de 5 e-mails;
+    // o guard em processarRecuperacao impede chegar aqui sem elas.
     await db
       .from("abandoned_orders")
-      .update({
-        status_automacao: `etapa_${etapa}_enviada`,
-        ultimo_erro: null,
-        ...(etapa === 1 ? { etapa_1_em: agora } : etapa === 2 ? { etapa_2_em: agora } : { etapa_3_em: agora }),
-      })
+      .update(payload as never)
       .eq("id", row.id)
       .eq("status_automacao", STATUS_ANTERIOR[etapa]);
   }
@@ -318,7 +339,7 @@ export async function processarRecuperacao() {
     const { data: fila } = await db
       .from("abandoned_orders")
       .select("*")
-      .in("status_automacao", ["pendente", "etapa_1_enviada", "etapa_2_enviada"])
+      .in("status_automacao", [...STATUS_EM_ANDAMENTO])
       .order("data_criacao", { ascending: true })
       .limit(LOTE);
 
@@ -326,13 +347,15 @@ export async function processarRecuperacao() {
     for (const row of (fila ?? []) as AbandonedOrderRow[]) {
       const idade = Date.now() - new Date(row.data_criacao).getTime();
       const dias = idade / (24 * 60 * 60 * 1000);
-      if (dias >= DIAS_PARA_EXPIRAR) {
+      if (dias >= DIAS_PARA_RECUPERACAO) {
         await db.from("abandoned_orders").update({ status_automacao: "cancelado" }).eq("id", row.id);
         continue;
       }
 
       const proxima = etapaDevida(row);
       if (!proxima) continue;
+      // Sem a migracao das colunas novas, a regua para na etapa 3.
+      if (proxima >= 4 && row.etapa_4_em === undefined) continue;
 
       try {
         const r = await enviarEtapa(row, proxima);
@@ -361,7 +384,14 @@ export type MetricasRecuperacao = {
   valorRecuperadoFormatado: string;
   valorParaRecuperar: number;
   valorParaRecuperarFormatado: string;
-  porEtapa: { aguardando: number; etapa1: number; etapa2: number; etapa3: number };
+  porEtapa: {
+    aguardando: number;
+    etapa1: number;
+    etapa2: number;
+    etapa3: number;
+    etapa4: number;
+    etapa5: number;
+  };
 };
 
 export async function listarRecuperacao() {
@@ -387,7 +417,7 @@ export async function listarRecuperacao() {
     dataCriacao: r.data_criacao,
     status: r.status_automacao,
     etapa: etapaAtual(r),
-    ultimoEnvio: r.etapa_3_em ?? r.etapa_2_em ?? r.etapa_1_em,
+    ultimoEnvio: r.etapa_5_em ?? r.etapa_4_em ?? r.etapa_3_em ?? r.etapa_2_em ?? r.etapa_1_em,
     recuperadoEm: r.recuperado_em,
     ultimoErro: r.ultimo_erro,
   }));
@@ -408,9 +438,7 @@ export async function listarRecuperacao() {
     };
   });
 
-  const emAndamento = linhas.filter((l) =>
-    ["pendente", "etapa_1_enviada", "etapa_2_enviada", "etapa_3_enviada"].includes(l.status),
-  );
+  const emAndamento = linhas.filter((l) => (STATUS_EM_ANDAMENTO as readonly string[]).includes(l.status));
   const recuperados = linhas.filter((l) => l.status === "recuperado");
   const base = emAndamento.length + recuperados.length;
 
@@ -431,6 +459,8 @@ export async function listarRecuperacao() {
       etapa1: emAndamento.filter((l) => l.etapa === 1).length,
       etapa2: emAndamento.filter((l) => l.etapa === 2).length,
       etapa3: emAndamento.filter((l) => l.etapa === 3).length,
+      etapa4: emAndamento.filter((l) => l.etapa === 4).length,
+      etapa5: emAndamento.filter((l) => l.etapa === 5).length,
     },
   };
 
@@ -448,7 +478,7 @@ export async function buscarRegistro(id: string) {
 export async function reenviarEtapaManual(id: string) {
   const row = await buscarRegistro(id);
   if (!row) throw new Error("Registro não encontrado.");
-  const etapa = Math.min(Math.max(etapaAtual(row), 1), 3) as Etapa;
+  const etapa = Math.min(Math.max(etapaAtual(row), 1), 5) as Etapa;
   const marcarNova = etapaAtual(row) === 0;
   await enviarEtapa(row, marcarNova ? 1 : etapa, marcarNova);
   return { ok: true };
@@ -535,6 +565,8 @@ export async function enviarTeste(etapa: Etapa, email: string) {
     etapa_1_em: null,
     etapa_2_em: null,
     etapa_3_em: null,
+    etapa_4_em: null,
+    etapa_5_em: null,
     recuperado_em: null,
     valor_recuperado_centavos: 0,
     ultimo_erro: null,

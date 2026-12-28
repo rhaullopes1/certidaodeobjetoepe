@@ -39,6 +39,8 @@ const ROTULO_STATUS: Record<string, string> = {
   etapa_1_enviada: "Etapa 1 enviada",
   etapa_2_enviada: "Etapa 2 enviada",
   etapa_3_enviada: "Etapa 3 enviada",
+  etapa_4_enviada: "Etapa 4 enviada",
+  etapa_5_enviada: "Etapa 5 enviada",
   recuperado: "Recuperado",
   cancelado: "Cancelado",
 };
@@ -219,12 +221,14 @@ function RecuperacaoPage() {
                 </div>
                 <div className="mt-4 rounded-2xl border border-white/10 bg-white/5 p-4">
                   <p className="text-xs uppercase tracking-wide text-white/50">Distribuição por etapa (pendentes)</p>
-                  <div className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+                  <div className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
                     {[
                       ["Aguardando etapa 1", painel.data.metricas.porEtapa.aguardando],
                       ["Etapa 1 (30 min)", painel.data.metricas.porEtapa.etapa1],
                       ["Etapa 2 (+12h)", painel.data.metricas.porEtapa.etapa2],
                       ["Etapa 3 (+24h)", painel.data.metricas.porEtapa.etapa3],
+                      ["Etapa 4 (+3 dias)", painel.data.metricas.porEtapa.etapa4],
+                      ["Etapa 5 (+7 dias)", painel.data.metricas.porEtapa.etapa5],
                     ].map(([rotulo, n]) => (
                       <div key={String(rotulo)} className="rounded-xl bg-white/5 px-3 py-2">
                         <p className="text-white/60">{rotulo}</p>
@@ -287,7 +291,7 @@ function RecuperacaoPage() {
                           <td className="px-4 py-3 text-white/70">{dataBr(l.ultimoEnvio)}</td>
                           <td className="px-4 py-3">
                             <div className="flex flex-wrap gap-2">
-                              {["pendente", "etapa_1_enviada", "etapa_2_enviada", "etapa_3_enviada"].includes(
+                              {["pendente", "etapa_1_enviada", "etapa_2_enviada", "etapa_3_enviada", "etapa_4_enviada", "etapa_5_enviada"].includes(
                                 l.status,
                               ) && (
                                 <>

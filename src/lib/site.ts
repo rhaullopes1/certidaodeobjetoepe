@@ -105,6 +105,9 @@ export const STATUS_PEDIDO: Record<
 /** Dias sem pagamento até o pedido expirar automaticamente. */
 export const DIAS_PARA_EXPIRAR = 7;
 
+/** Janela que a régua de recuperação continua tentando (maior que a expiração do pedido). */
+export const DIAS_PARA_RECUPERACAO = 14;
+
 /** Etapas que a equipe pode aplicar no painel administrativo, na ordem do fluxo. */
 export const FLUXO_STATUS = [
   "aguardando_pagamento",

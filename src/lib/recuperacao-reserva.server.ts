@@ -46,7 +46,7 @@ export async function processarRecuperacaoReserva(){
    const atual=await consultarStatusNaReserva(p.protocolo,p.email);
    if(atual?.status==="pago"||atual?.pagoEm){await finalizar(p,"pago");resultado.pagos++;return;}
    if(!atual||atual.status!=="aguardando_pagamento"){await finalizar(p,"revisao");resultado.revisao++;return;}
-   const assunto=p.etapa===1?"Seu pedido aguarda pagamento":p.etapa===2?"Precisa de ajuda com seu pedido?":"Último lembrete sobre seu pedido";
+   const assunto=p.etapa===1?"Seu pedido aguarda pagamento":p.etapa===2?"Precisa de ajuda com seu pedido?":p.etapa===3?"Seu pedido continua aguardando pagamento":p.etapa===4?"Ainda dá tempo de concluir seu pedido":"Último lembrete sobre seu pedido";
    const suporte=emailLink("Pedido "+p.protocolo+" — pagamento","Olá! Gostaria de ajuda com o pagamento do pedido "+p.protocolo+".");
    const corpo="Olá!\n\nSeu pedido de Certidão de Objeto e Pé, protocolo "+p.protocolo+", no valor de "+formatarBRL(p.valorCentavos)+", está aguardando confirmação.\n\n"+(d.url?"Você pode consultar o Pix pelo botão abaixo.":"Caso ainda queira concluir, solicite um link de pagamento atualizado respondendo a este e-mail.")+"\n\nSe já pagou, não faça um novo pagamento. Envie seu comprovante para a equipe verificar.";
    const envio=await sendTemplateEmail("recuperacao-etapa",p.email,{idempotencyKey:"recuperacao-"+p.protocolo+"-etapa-"+p.etapa,replyTo:EMAIL_CONTATO,templateData:{assunto,titulo:assunto,corpo,ctaUrl:d.url??suporte,ctaLabel:d.url?"Consultar pagamento":"Solicitar link atualizado",whatsappUrl:suporte}});

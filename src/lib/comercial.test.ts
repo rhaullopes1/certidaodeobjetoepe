@@ -48,9 +48,9 @@ describe("funilDiario", () => {
 describe("metricasPorEtapa", () => {
   it("conta recuperados por etapa e valor recuperado", () => {
     const m = metricasPorEtapa([
-      { status_automacao: "recuperado", etapa_1_em: iso(agora), etapa_2_em: null, etapa_3_em: null, valor_total_centavos: 24700, valor_recuperado_centavos: 24700 },
-      { status_automacao: "etapa_2_enviada", etapa_1_em: iso(agora), etapa_2_em: iso(agora), etapa_3_em: null, valor_total_centavos: 39700, valor_recuperado_centavos: 0 },
-      { status_automacao: "cancelado", etapa_1_em: null, etapa_2_em: null, etapa_3_em: null, valor_total_centavos: 24700, valor_recuperado_centavos: 0 },
+      { status_automacao: "recuperado", etapa_1_em: iso(agora), etapa_2_em: null, etapa_3_em: null, etapa_4_em: null, etapa_5_em: null, valor_total_centavos: 24700, valor_recuperado_centavos: 24700 },
+      { status_automacao: "etapa_2_enviada", etapa_1_em: iso(agora), etapa_2_em: iso(agora), etapa_3_em: null, etapa_4_em: null, etapa_5_em: null, valor_total_centavos: 39700, valor_recuperado_centavos: 0 },
+      { status_automacao: "cancelado", etapa_1_em: null, etapa_2_em: null, etapa_3_em: null, etapa_4_em: null, etapa_5_em: null, valor_total_centavos: 24700, valor_recuperado_centavos: 0 },
     ]);
     expect(m.etapas[1].recuperados).toBe(1);
     expect(m.etapas[2].emAndamento).toBe(1);

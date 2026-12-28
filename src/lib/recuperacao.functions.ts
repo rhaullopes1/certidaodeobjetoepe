@@ -59,7 +59,7 @@ export const salvarEmailSequencia = createServerFn({ method: "POST" })
   .validator((data: unknown) =>
     z
       .object({
-        etapa: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+        etapa: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
         assunto: z.string().trim().min(3).max(200),
         corpo: z.string().trim().min(10).max(8000),
         ativo: z.boolean(),
@@ -81,7 +81,7 @@ export const enviarEmailTeste = createServerFn({ method: "POST" })
   .validator((data: unknown) =>
     z
       .object({
-        etapa: z.union([z.literal(1), z.literal(2), z.literal(3)]),
+        etapa: z.union([z.literal(1), z.literal(2), z.literal(3), z.literal(4), z.literal(5)]),
         email: z.string().trim().email().max(255),
       })
       .parse(data),

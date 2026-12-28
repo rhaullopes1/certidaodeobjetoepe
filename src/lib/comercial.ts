@@ -18,6 +18,8 @@ export type RecuperacaoBase = {
   etapa_1_em: string | null;
   etapa_2_em: string | null;
   etapa_3_em: string | null;
+  etapa_4_em?: string | null;
+  etapa_5_em?: string | null;
   valor_total_centavos: number;
   valor_recuperado_centavos: number;
 };
@@ -53,14 +55,14 @@ export function ultimosDias(n: number, agora = Date.now()) {
 }
 
 export function etapaDe(r: RecuperacaoBase) {
-  return r.etapa_3_em ? 3 : r.etapa_2_em ? 2 : r.etapa_1_em ? 1 : 0;
+  return r.etapa_5_em ? 5 : r.etapa_4_em ? 4 : r.etapa_3_em ? 3 : r.etapa_2_em ? 2 : r.etapa_1_em ? 1 : 0;
 }
 
-const ATIVOS = ["pendente", "etapa_1_enviada", "etapa_2_enviada", "etapa_3_enviada"];
+const ATIVOS = ["pendente", "etapa_1_enviada", "etapa_2_enviada", "etapa_3_enviada", "etapa_4_enviada", "etapa_5_enviada"];
 
 /** Métricas por etapa alcançada e por resultado (em andamento / recuperado / encerrado). */
 export function metricasPorEtapa(linhas: RecuperacaoBase[]) {
-  const etapas = [0, 1, 2, 3].map((etapa) => ({ etapa, emAndamento: 0, recuperados: 0, encerrados: 0, valorRecuperado: 0, valorEmAberto: 0 }));
+  const etapas = [0, 1, 2, 3, 4, 5].map((etapa) => ({ etapa, emAndamento: 0, recuperados: 0, encerrados: 0, valorRecuperado: 0, valorEmAberto: 0 }));
   for (const r of linhas) {
     const e = etapas[etapaDe(r)];
     if (r.status_automacao === "recuperado") {
