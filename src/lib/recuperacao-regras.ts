@@ -49,7 +49,7 @@ type Linha = {
 
 /** Retorna a etapa a enviar agora, ou null se nada é devido. */
 export function etapaDevida(row: Linha, agora = Date.now()): EtapaRegua | null {
-  const passou = (iso: string | null, espera: number) =>
+  const passou = (iso: string | null | undefined, espera: number) =>
     Boolean(iso) && agora - new Date(iso as string).getTime() >= espera;
 
   if (row.etapa_5_em) return null;
