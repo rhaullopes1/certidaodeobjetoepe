@@ -20,6 +20,7 @@ import {
 import heroImage from "@/assets/hero-certidao.jpg?format=webp";
 import logoAsset from "@/assets/logo-certidao.png.asset.json";
 import { ESTADOS, FAQ, EMAIL_CONTATO, EMPRESA, YOUTUBE_CHANNEL, INSTAGRAM_PROFILE, FACEBOOK_PAGE, GOOGLE_PROFILE, TIKTOK_PROFILE } from "@/lib/site";
+import { ESTADOS_SEO } from "@/lib/estados-seo";
 import { AlternativasContato } from "@/components/site/alternativas-contato";
 import { SiteHeader } from "@/components/site/site-header";
 import { registrarLead } from "@/lib/leads.functions";
@@ -108,6 +109,7 @@ function Index() {
         <Urgencia />
         <Formulario />
         <Faq />
+        <EstadosBrasil />
       </main>
       <Footer />
     </div>
@@ -553,6 +555,35 @@ function Faq() {
           </details>
         ))}
       </div>
+    </Section>
+  );
+}
+
+const ESTADOS_ORDENADOS = [...ESTADOS_SEO].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+
+function EstadosBrasil() {
+  return (
+    <Section id="estados">
+      <div className="max-w-3xl">
+        <h2 className="text-3xl font-bold sm:text-4xl">Atendimento em todos os estados do Brasil</h2>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+          Selecione seu estado para ver o tribunal responsável e solicitar sua Certidão de Objeto e Pé online.
+        </p>
+      </div>
+      <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        {ESTADOS_ORDENADOS.map((e) => (
+          <li key={e.slug}>
+            <Link
+              to="/certidao-de-objeto-e-pe/$uf"
+              params={{ uf: e.slug }}
+              className="flex items-center justify-between gap-2 rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm transition-colors hover:bg-secondary"
+            >
+              <span className="truncate font-medium text-foreground">{e.nome}</span>
+              <span className="shrink-0 text-xs font-semibold text-muted-foreground">{e.uf}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
