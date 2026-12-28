@@ -9,11 +9,17 @@ import { estadoCanonicoDoTribunal, LEGACY_STATE_ALIASES } from "./seo-redirects"
 const BASE_URL = "https://certidaodeobjetoepe.org";
 export interface SitemapEntry {
   path: string;
+  lastmod?: string;
   changefreq?: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never";
   priority?: string;
 }
 
-export function buildSitemapEntries(publicados: readonly { slug: string }[] = []): SitemapEntry[] {
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+const validLastmod = (value?: string) => (value && ISO_DATE.test(value) ? value : undefined);
+
+export function buildSitemapEntries(
+  publicados: readonly { slug: string; atualizado?: string }[] = [],
+): SitemapEntry[] {
   const entries: SitemapEntry[] = [
     { path: "/", changefreq: "weekly", priority: "1.0" },
     { path: "/solicitar", changefreq: "weekly", priority: "0.9" },
@@ -58,6 +64,7 @@ export function buildSitemapEntries(publicados: readonly { slug: string }[] = []
     })),
     ...POSTS.filter((p) => !destinoRedirecionamento(p.slug)).map((p) => ({
       path: `/blog/${p.slug}`,
+      ...(validLastmod(p.atualizado) ? { lastmod: p.atualizado } : {}),
       changefreq: "monthly" as const,
       priority: "0.7",
     })),
@@ -66,7 +73,13 @@ export function buildSitemapEntries(publicados: readonly { slug: string }[] = []
   ];
   for (const p of publicados) {
     if (destinoRedirecionamento(p.slug)) continue;
-    entries.push({ path: `/blog/${p.slug}`, changefreq: "monthly", priority: "0.7" });
+    const lastmod = validLastmod(p.atualizado);
+    entries.push({
+      path: `/blog/${p.slug}`,
+      ...(lastmod ? { lastmod } : {}),
+      changefreq: "monthly",
+      priority: "0.7",
+    });
   }
   return uniqueCanonicalEntries(entries);
 }
@@ -97,6 +110,7 @@ export function renderSitemap(entries: readonly SitemapEntry[]): string {
     [
       `  <url>`,
       `    <loc>${escapeXml(BASE_URL + e.path)}</loc>`,
+      e.lastmod ? `    <lastmod>${escapeXml(e.lastmod)}</lastmod>` : null,
       e.changefreq ? `    <changefreq>${e.changefreq}</changefreq>` : null,
       e.priority ? `    <priority>${escapeXml(e.priority)}</priority>` : null,
       `  </url>`,

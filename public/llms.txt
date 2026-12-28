@@ -1,45 +1,77 @@
 # Certidão de Objeto e Pé
 
-> Serviço online de solicitação de Certidão de Objeto e Pé em processos judiciais de todos os tribunais do Brasil, com pagamento por Pix e entrega digital em PDF.
+> Serviço online de assessoria para solicitação de Certidão de Objeto e Pé (certidão narrativa) em processos judiciais de todos os tribunais do Brasil, com pagamento por Pix e entrega digital em PDF.
 
-Informe o número do processo, o nome completo e o CPF da parte envolvida. Nossa equipe protocola o requerimento no tribunal correto (Justiça Estadual, Federal, do Trabalho ou tribunais superiores) e acompanha até a emissão.
+Não somos órgão público: o cliente informa o número do processo, nome completo e CPF da parte envolvida, e nossa equipe identifica a vara e o sistema processual (e-SAJ, PJe, Projudi, eproc, Themis), protocola o requerimento no tribunal correto (Justiça Estadual, Federal, do Trabalho ou tribunais superiores) e acompanha até a emissão. Prazo informado de 1 a 5 dias úteis, conforme a comarca e o tribunal emissor.
 
 ## Páginas
 
-- [Início](/): O que é a Certidão de Objeto e Pé e como solicitar online.
-- [Solicitar certidão](/solicitar): Formulário de pedido com cálculo do valor de 1 a 5 certidões.
-- [Acompanhar pedido](/acompanhar): Consulta do status pelo número de protocolo.
-- [Estados atendidos](/certidao-de-objeto-e-pe): Hub das páginas por estado e tribunal de justiça.
-- [Tribunais atendidos](/tribunais): Lista completa de TJs, TRFs, TRTs e tribunais superiores.
-- [Blog](/blog): Guias sobre certidões judiciais, sistemas processuais e usos do documento.
+- [Início](https://certidaodeobjetoepe.org/): O que é a Certidão de Objeto e Pé e como solicitar online em todo o Brasil.
+- [Solicitar certidão](https://certidaodeobjetoepe.org/solicitar): Formulário de pedido online com identificação automática do tribunal pelo número CNJ.
+- [Acompanhar pedido](https://certidaodeobjetoepe.org/acompanhar): Consulta do andamento do pedido pelo número de protocolo.
+- [Estados atendidos](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe): Guia nacional e páginas dedicadas aos 27 estados e tribunais de justiça.
+- [Tribunais atendidos](https://certidaodeobjetoepe.org/tribunais): Catálogo de 62 tribunais (TJs, TRFs, TRTs e tribunais superiores).
+- [Finalidades e públicos](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/para): Quando a certidão é exigida (motoristas, concursos, imóveis, licitações, crédito e empresas).
+- [Guias práticos](https://certidaodeobjetoepe.org/guias): Passo a passo de solicitação e uso do documento.
+- [Certidão de antecedentes criminais](https://certidaodeobjetoepe.org/certidao-de-antecedentes-criminais): Informações e solicitação de antecedentes criminais.
+- [Blog](https://certidaodeobjetoepe.org/blog): Artigos sobre certidões judiciais, sistemas processuais e prazos.
+- [Garantia](https://certidaodeobjetoepe.org/garantia): Regras de atendimento e garantia do serviço.
+- [Sobre](https://certidaodeobjetoepe.org/sobre): Quem somos e como funciona a assessoria.
 
 ## Justiça Federal
 
-- [Certidão de Objeto e Pé TRF1](/certidao-objeto-e-pe-trf1): Justiça Federal em AC, AM, AP, BA, DF, GO, MA, MT, PA, PI, RO, RR e TO.
-- [Certidão de Objeto e Pé TRF2](/certidao-objeto-e-pe-trf2): Justiça Federal no RJ e no ES.
-- [Certidão de Objeto e Pé TRF3](/certidao-objeto-e-pe-trf3): Justiça Federal em SP e MS.
-- [Certidão de Objeto e Pé TRF4](/certidao-objeto-e-pe-trf4): Justiça Federal no RS, SC e PR.
-- [Certidão de Objeto e Pé TRF5](/certidao-objeto-e-pe-trf5): Justiça Federal em AL, CE, PB, PE, RN e SE.
-- [Certidão de Objeto e Pé TRF6](/certidao-objeto-e-pe-trf6): Justiça Federal em MG.
+- [Certidão de Objeto e Pé TRF1](https://certidaodeobjetoepe.org/certidao-objeto-e-pe-trf1): Justiça Federal em AC, AM, AP, BA, DF, GO, MA, MT, PA, PI, RO, RR e TO.
+- [Certidão de Objeto e Pé TRF2](https://certidaodeobjetoepe.org/certidao-objeto-e-pe-trf2): Justiça Federal no RJ e no ES.
+- [Certidão de Objeto e Pé TRF3](https://certidaodeobjetoepe.org/certidao-objeto-e-pe-trf3): Justiça Federal em SP e MS.
+- [Certidão de Objeto e Pé TRF4](https://certidaodeobjetoepe.org/certidao-objeto-e-pe-trf4): Justiça Federal no RS, SC e PR.
+- [Certidão de Objeto e Pé TRF5](https://certidaodeobjetoepe.org/certidao-objeto-e-pe-trf5): Justiça Federal em AL, CE, PB, PE, RN e SE.
+- [Certidão de Objeto e Pé TRF6](https://certidaodeobjetoepe.org/certidao-objeto-e-pe-trf6): Justiça Federal em MG.
 
-## Justiça Estadual
+## Justiça Estadual (27 estados)
 
-- [Certidão de Objeto e Pé TJSP](/certidao-de-objeto-e-pe/sp): Processos do Tribunal de Justiça de São Paulo.
-- [São Paulo](/certidao-de-objeto-e-pe/sp): Certidão em todas as comarcas paulistas.
-- [Minas Gerais](/certidao-de-objeto-e-pe/mg): Certidão em todas as comarcas mineiras.
-- [Rio de Janeiro](/certidao-de-objeto-e-pe/rj): Certidão em todas as comarcas fluminenses.
-- [Bahia](/certidao-de-objeto-e-pe/ba): Certidão em todas as comarcas baianas.
-- [Distrito Federal](/certidao-de-objeto-e-pe/df): Certidão no TJDFT.
+- [Acre (TJAC)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/ac): Certidão de Objeto e Pé em todas as comarcas do Acre.
+- [Alagoas (TJAL)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/al): Certidão de Objeto e Pé em todas as comarcas de Alagoas.
+- [Amapá (TJAP)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/ap): Certidão de Objeto e Pé em todas as comarcas do Amapá.
+- [Amazonas (TJAM)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/am): Certidão de Objeto e Pé em todas as comarcas do Amazonas.
+- [Bahia (TJBA)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/ba): Certidão de Objeto e Pé em todas as comarcas da Bahia.
+- [Ceará (TJCE)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/ce): Certidão de Objeto e Pé em todas as comarcas do Ceará.
+- [Distrito Federal (TJDFT)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/df): Certidão de Objeto e Pé nas circunscrições do Distrito Federal.
+- [Espírito Santo (TJES)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/es): Certidão de Objeto e Pé em todas as comarcas do Espírito Santo.
+- [Goiás (TJGO)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/go): Certidão de Objeto e Pé em todas as comarcas de Goiás.
+- [Maranhão (TJMA)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/ma): Certidão de Objeto e Pé em todas as comarcas do Maranhão.
+- [Mato Grosso (TJMT)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/mt): Certidão de Objeto e Pé em todas as comarcas de Mato Grosso.
+- [Mato Grosso do Sul (TJMS)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/ms): Certidão de Objeto e Pé em todas as comarcas de Mato Grosso do Sul.
+- [Minas Gerais (TJMG)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/mg): Certidão de Objeto e Pé nas mais de 290 comarcas mineiras (PJe e Themis).
+- [Pará (TJPA)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/pa): Certidão de Objeto e Pé em todas as comarcas do Pará.
+- [Paraíba (TJPB)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/pb): Certidão de Objeto e Pé em todas as comarcas da Paraíba.
+- [Paraná (TJPR)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/pr): Certidão de Objeto e Pé em todas as comarcas do Paraná.
+- [Pernambuco (TJPE)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/pe): Certidão de Objeto e Pé em todas as comarcas de Pernambuco.
+- [Piauí (TJPI)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/pi): Certidão de Objeto e Pé em todas as comarcas do Piauí.
+- [Rio de Janeiro (TJRJ)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/rj): Certidão de Objeto e Pé em todas as comarcas do Rio de Janeiro (PJe, Portal e eproc).
+- [Rio Grande do Norte (TJRN)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/rn): Certidão de Objeto e Pé em todas as comarcas do Rio Grande do Norte.
+- [Rio Grande do Sul (TJRS)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/rs): Certidão de Objeto e Pé em todas as comarcas do Rio Grande do Sul.
+- [Rondônia (TJRO)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/ro): Certidão de Objeto e Pé em todas as comarcas de Rondônia.
+- [Roraima (TJRR)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/rr): Certidão de Objeto e Pé em todas as comarcas de Roraima.
+- [Santa Catarina (TJSC)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/sc): Certidão de Objeto e Pé em todas as comarcas de Santa Catarina.
+- [São Paulo (TJSP)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/sp): Certidão de Objeto e Pé em todas as comarcas paulistas (e-SAJ).
+- [Sergipe (TJSE)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/se): Certidão de Objeto e Pé em todas as comarcas de Sergipe.
+- [Tocantins (TJTO)](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/to): Certidão de Objeto e Pé em todas as comarcas do Tocantins.
 
-## Conteúdo
+## Guias e finalidades
 
-- [O que é a Certidão de Objeto e Pé](/blog/o-que-e-certidao-de-objeto-e-pe): Definição, conteúdo e finalidade do documento.
-- [Como emitir a certidão](/blog/como-emitir-certidao-de-objeto-e-pe): Passo a passo por tribunal e sistema.
-- [Certidão na Justiça Federal](/blog/certidao-de-objeto-e-pe-justica-federal): Como funciona nos TRFs.
-- [Objeto e pé x inteiro teor](/blog/diferenca-objeto-e-pe-e-inteiro-teor): Diferenças entre os documentos.
-- [Quanto tempo demora](/blog/quanto-tempo-demora-certidao-de-objeto-e-pe): Prazos por tribunal.
+- [Como solicitar online](https://certidaodeobjetoepe.org/guias/como-solicitar-certidao-de-objeto-e-pe): Passo a passo do pedido online.
+- [Para caminhoneiros](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/para/caminhoneiro): Liberação de cadastro em gerenciadoras de risco.
+- [Para motoristas de aplicativo](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/para/motorista-de-aplicativo): Comprovação da situação do processo para conta bloqueada.
+- [Para concurso público](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/para/concurso-publico): Investigação social e posse em concursos.
+- [Para compra e venda de imóvel](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/para/compra-e-venda-de-imovel): Due diligence imobiliária e financiamento.
+- [Para licitações e empresas](https://certidaodeobjetoepe.org/certidao-de-objeto-e-pe/para/licitacao): Habilitação jurídica em editais e contratos.
+- [O que é a Certidão de Objeto e Pé](https://certidaodeobjetoepe.org/blog/o-que-e-certidao-de-objeto-e-pe): Definição, conteúdo e finalidade do documento.
+- [Como emitir a certidão](https://certidaodeobjetoepe.org/blog/como-emitir-certidao-de-objeto-e-pe): Passo a passo por tribunal e sistema processual.
+- [Certidão na Justiça Federal](https://certidaodeobjetoepe.org/blog/certidao-de-objeto-e-pe-justica-federal): Como funciona nos TRFs.
+- [Objeto e pé x inteiro teor](https://certidaodeobjetoepe.org/blog/diferenca-objeto-e-pe-e-inteiro-teor): Diferenças entre os documentos.
+- [Quanto tempo demora](https://certidaodeobjetoepe.org/blog/quanto-tempo-demora-certidao-de-objeto-e-pe): Prazos por tribunal.
 
 ## Optional
 
-- [Política de privacidade](/politica-de-privacidade): Tratamento de dados pessoais.
-- [Termos de uso](/termos-de-uso): Condições do serviço.
+- [Política de privacidade](https://certidaodeobjetoepe.org/politica-de-privacidade): Tratamento de dados pessoais.
+- [Termos de uso](https://certidaodeobjetoepe.org/termos-de-uso): Condições do serviço.

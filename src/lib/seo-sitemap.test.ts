@@ -71,4 +71,17 @@ describe("sitemap XML", () => {
     expect(xml).toContain("<priority>0.7</priority>");
     expect(xml).not.toContain("<priority>0.9</priority>");
   });
+
+  it("inclui lastmod apenas quando há data real da página", () => {
+    const entries = buildSitemapEntries([{ slug: "artigo-com-data", atualizado: "2026-12-28" }]);
+    const home = entries.find(e => e.path === "/");
+    const post = entries.find(e => e.path === "/blog/como-emitir-certidao-de-objeto-e-pe");
+    const dinamico = entries.find(e => e.path === "/blog/artigo-com-data");
+    expect(home?.lastmod).toBeUndefined();
+    expect(post?.lastmod).toBe("2026-12-28");
+    expect(dinamico?.lastmod).toBe("2026-12-28");
+    const xml = renderSitemap([home!, dinamico!]);
+    expect(xml).toContain("<lastmod>2026-12-28</lastmod>");
+    expect(xml.match(/<lastmod>/g)).toHaveLength(1);
+  });
 });

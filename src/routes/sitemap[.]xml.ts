@@ -6,7 +6,7 @@ export const Route = createFileRoute("/sitemap.xml")({
   server: {
     handlers: {
       GET: async () => {
-        let publicados: { slug: string }[] = [];
+        let publicados: { slug: string; atualizado?: string }[] = [];
         try {
           const { listarPostsPublicados } = await import("@/lib/blog/publicados");
           publicados = await listarPostsPublicados(500);

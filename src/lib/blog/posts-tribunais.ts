@@ -6,15 +6,15 @@ export const POSTS_TRIBUNAIS: Post[] = [
   {
     slug: "como-emitir-certidao-de-objeto-e-pe",
     categoria: "tribunais",
-    titulo: "Como emitir Certidão de Objeto e Pé: passo a passo 2026",
+    titulo: "Como Emitir Certidão de Objeto e Pé Online (Passo a Passo)",
     h1: "Como emitir a Certidão de Objeto e Pé passo a passo",
     descricao:
-      "Passo a passo para emitir a Certidão de Objeto e Pé em qualquer tribunal: identificar a vara, protocolar o requerimento, pagar custas e retirar o documento.",
+      "Veja como emitir a Certidão de Objeto e Pé online em qualquer tribunal do Brasil: dados necessários, sistemas (PJe, e-SAJ, eproc) e prazo de 1 a 5 dias úteis.",
     resumo: "O caminho completo, do número do processo à certidão assinada, em qualquer tribunal do país.",
-    atualizado: "2026-08-26",
+    atualizado: "2026-12-28",
     leitura: 7,
     blocos: [
-      { t: "p", x: "Emitir a Certidão de Objeto e Pé é sempre a mesma lógica, independentemente do tribunal: descobrir onde o processo está, requerer a certidão àquela unidade, pagar as custas quando houver e retirar o documento assinado." },
+      { t: "p", x: "Para emitir a Certidão de Objeto e Pé online em processos públicos, você não precisa de advogado: basta reunir o número CNJ do processo, nome e CPF da parte, identificar o tribunal e o sistema (PJe, e-SAJ, Projudi ou eproc) e protocolar o requerimento na vara responsável. O prazo informado é de 1 a 5 dias úteis, conforme a comarca e o tribunal emissor." },
       { t: "h", x: "Passo 1 — Reúna as informações mínimas" },
       { t: "ul", items: [
         "Número do processo no padrão CNJ (20 dígitos).",

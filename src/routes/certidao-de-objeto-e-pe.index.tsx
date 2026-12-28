@@ -6,9 +6,9 @@ import { UserMenu } from "@/components/user-menu";
 
 const SITE = "https://certidaodeobjetoepe.org";
 const URL = `${SITE}/certidao-de-objeto-e-pe`;
-const TITLE = "Certidão de Objeto e Pé Online: Como Solicitar e Prazos";
+const TITLE = "Certidão de Objeto e Pé Online: Como Pedir em Todo o Brasil";
 const DESC =
-  "Entenda o que é a Certidão de Objeto e Pé, quem emite, o que consta e como solicitar online em tribunais de todo o Brasil, com acompanhamento do pedido.";
+  "Saiba o que é a Certidão de Objeto e Pé, quem emite e como solicitar online em qualquer estado do Brasil. Prazos de 1 a 5 dias úteis, sem advogado.";
 
 
 export const Route = createFileRoute("/certidao-de-objeto-e-pe/")({
@@ -90,12 +90,15 @@ function EstadosHub() {
             Certidão de Objeto e Pé: o que é e como solicitar online
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            A Certidão de Objeto e Pé é o documento oficial, emitido pelo tribunal onde o processo
-            tramita, que descreve o objeto do processo (do que se trata, partes e pedido) e o pé (a
-            fase em que ele está hoje). É exigida em análises cadastrais, concursos, imóveis e
-            licitações. Não somos um órgão público: recebemos sua solicitação, fazemos o pedido ao
-            tribunal estadual, federal ou trabalhista, acompanhamos e entregamos o documento quando
-            ele estiver disponível.
+            A Certidão de Objeto e Pé é o documento oficial emitido pelo tribunal que resume o
+            assunto (objeto) e a fase atual (pé) de um processo judicial. Em processos públicos, pode
+            ser solicitada online em qualquer um dos 27 estados sem precisar de advogado, com prazo
+            de 1 a 5 dias úteis.
+          </p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Não somos órgão público: recebemos os dados do processo, protocolamos o requerimento no
+            tribunal estadual, federal ou trabalhista, acompanhamos e entregamos a certidão digital
+            em PDF.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -231,6 +234,24 @@ function EstadosHub() {
                 className="inline-block rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-secondary"
               >
                 Certidão de Objeto e Pé TJSP
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/certidao-de-objeto-e-pe/$uf"
+                params={{ uf: "mg" }}
+                className="inline-block rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-secondary"
+              >
+                Certidão de Objeto e Pé TJMG
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/certidao-de-objeto-e-pe/$uf"
+                params={{ uf: "rj" }}
+                className="inline-block rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-secondary"
+              >
+                Certidão de Objeto e Pé TJRJ
               </Link>
             </li>
             <li>
