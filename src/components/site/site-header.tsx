@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { FileText, HelpCircle, Menu, MessageCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { UserMenu } from "@/components/user-menu";
+import { DeferredUserMenu } from "@/components/site/deferred-user-menu";
 import { EMAIL_CONTATO } from "@/lib/site";
 
 const links = [
@@ -86,7 +86,7 @@ export function SiteHeader() {
               Solicitar
             </Link>
           </nav>
-          <UserMenu />
+          <DeferredUserMenu />
           <Button
             type="button"
             variant="outline"

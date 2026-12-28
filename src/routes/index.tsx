@@ -20,7 +20,7 @@ import {
 import heroImage from "@/assets/hero-certidao.jpg?format=webp";
 import logoAsset from "@/assets/logo-certidao.png.asset.json";
 import { ESTADOS, FAQ, EMAIL_CONTATO, EMPRESA, YOUTUBE_CHANNEL, INSTAGRAM_PROFILE, FACEBOOK_PAGE, GOOGLE_PROFILE, TIKTOK_PROFILE } from "@/lib/site";
-import { ESTADOS_SEO } from "@/lib/estados-seo";
+import { ESTADOS_RESUMO } from "@/lib/estados-resumo";
 import { AlternativasContato } from "@/components/site/alternativas-contato";
 import { SiteHeader } from "@/components/site/site-header";
 import { registrarLead } from "@/lib/leads.functions";
@@ -559,7 +559,7 @@ function Faq() {
   );
 }
 
-const ESTADOS_ORDENADOS = [...ESTADOS_SEO].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+const ESTADOS_ORDENADOS = [...ESTADOS_RESUMO].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
 
 function EstadosBrasil() {
   return (
