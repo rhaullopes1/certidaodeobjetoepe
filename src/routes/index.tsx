@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Solicite sua Certidão de Objeto e Pé com assessoria em todo o Brasil. Envie os dados do processo; nossa equipe faz o pedido no tribunal e acompanha até a emissão.",
+          "Tire sua Certidão de Objeto e Pé pela internet em todo o Brasil, sem advogado. Envie o número do processo; protocolamos no tribunal e entregamos em PDF.",
       },
       {
         property: "og:title",
@@ -42,7 +42,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Solicite sua Certidão de Objeto e Pé com assessoria em todo o Brasil. Envie os dados do processo; nossa equipe faz o pedido no tribunal e acompanha até a emissão.",
+          "Tire sua Certidão de Objeto e Pé pela internet em todo o Brasil, sem advogado. Envie o número do processo; protocolamos no tribunal e entregamos em PDF.",
       },
       { property: "og:url", content: "https://certidaodeobjetoepe.org/" },
       { property: "og:type", content: "website" },
@@ -149,9 +149,9 @@ function Hero() {
               
             </div>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
-              Não sabe onde solicitar ou como acompanhar? Nossa equipe realiza o
-              pedido junto ao tribunal responsável e acompanha até a emissão do
-              documento.
+              Quer tirar a Certidão de Objeto e Pé pela internet sem lidar com
+              sistemas de tribunal? Envie os dados do processo: nossa equipe
+              protocola o pedido na vara correta e entrega o PDF oficial.
             </p>
 
             <PrazoEmissao variante="escuro" className="mt-6 max-w-xl" />

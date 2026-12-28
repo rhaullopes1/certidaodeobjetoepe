@@ -17,6 +17,8 @@ import { TjspLanding, tjspHead } from "@/components/site/tjsp-landing";
 import { TjmtLanding, tjmtHead } from "@/components/site/tjmt-landing";
 import { TjrjLanding, tjrjHead } from "@/components/site/tjrj-landing";
 import { TjmgLanding, tjmgHead } from "@/components/site/tjmg-landing";
+import { EstadoDedicadoLanding, estadoDedicadoHead } from "@/components/site/estado-dedicado-landing";
+import { estadoDedicadoPorSlug } from "@/lib/estados-dedicados-dados";
 
 const SITE = "https://certidaodeobjetoepe.org";
 
@@ -41,6 +43,8 @@ export const Route = createFileRoute("/certidao-de-objeto-e-pe/$uf")({
     if (e.slug === "mt") return tjmtHead();
     if (e.slug === "rj") return tjrjHead();
     if (e.slug === "mg") return tjmgHead();
+    const dedicado = estadoDedicadoPorSlug(e.slug);
+    if (dedicado) return estadoDedicadoHead(dedicado);
     const title = `Certidão de Objeto e Pé ${e.tribunal}: Pedido Online | ${e.nome}`;
     const description = `Solicite a Certidão de Objeto e Pé do ${e.tribunal} online para ${e.capital} e comarcas de ${e.uf}. Acompanhamento do pedido até a expedição do documento.`;
     const url = `${SITE}/certidao-de-objeto-e-pe/${params.uf}`;
@@ -141,6 +145,8 @@ function EstadoPage() {
   if (estado.slug === "mt") return <TjmtLanding />;
   if (estado.slug === "rj") return <TjrjLanding />;
   if (estado.slug === "mg") return <TjmgLanding />;
+  const dedicado = estadoDedicadoPorSlug(estado.slug);
+  if (dedicado) return <EstadoDedicadoLanding cfg={dedicado} />;
   return <EstadoPageGenerica />;
 }
 

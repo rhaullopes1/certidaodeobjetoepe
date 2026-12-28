@@ -263,6 +263,33 @@ function EstadosHub() {
                 Certidão de Objeto e Pé TJPE
               </Link>
             </li>
+            <li>
+              <Link
+                to="/certidao-de-objeto-e-pe/$uf"
+                params={{ uf: "pr" }}
+                className="inline-block rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-secondary"
+              >
+                Certidão de Objeto e Pé TJPR
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/certidao-de-objeto-e-pe/$uf"
+                params={{ uf: "rs" }}
+                className="inline-block rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-secondary"
+              >
+                Certidão de Objeto e Pé TJRS
+              </Link>
+            </li>
+            <li>
+              <Link
+                to="/certidao-de-objeto-e-pe/$uf"
+                params={{ uf: "go" }}
+                className="inline-block rounded-full border border-border px-4 py-2 text-sm font-medium hover:bg-secondary"
+              >
+                Certidão de Objeto e Pé TJGO
+              </Link>
+            </li>
           </ul>
         </div>
       </main>

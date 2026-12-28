@@ -40,24 +40,24 @@ export const POSTS_DUVIDAS: Post[] = [
   {
     slug: "certidao-de-objeto-e-pe-e-gratuita",
     categoria: "duvidas",
-    // SEO 29/10/2026 — anterior: titulo "Certidão de Objeto e Pé é Gratuita? Entenda Custas e Como Pedir"; descricao "Entenda quando a certidão de objeto e pé pode ser gratuita, como solicitar o documento e quais informações são necessárias para iniciar o pedido."
-    titulo: "Certidão de Objeto e Pé é Gratuita? Entenda Taxas do TJ e Isenção",
-    h1: "Quanto custa a Certidão de Objeto e Pé",
+    titulo: "Certidão de Objeto e Pé é Gratuita? Quando Há Taxa e Como Pedir",
+    h1: "Certidão de Objeto e Pé é gratuita? Entenda taxas e isenção",
     descricao:
-      "Descubra quando a certidão de objeto e pé é gratuita, quais tribunais cobram custas, quem tem direito à isenção por justiça gratuita e como solicitar.",
-    resumo: "O que é taxa do tribunal, o que é serviço, e quando há isenção.",
-    atualizado: "2026-08-26",
+      "Saiba quando a Certidão de Objeto e Pé é gratuita no tribunal, quem tem isenção por justiça gratuita e como tirar pela internet sem advogado.",
+    resumo: "Quando o tribunal emite sem taxa, quem tem direito à isenção e como pedir online.",
+    atualizado: "2026-12-28",
     leitura: 4,
     blocos: [
-      { t: "p", x: "O custo tem duas partes independentes: as custas do tribunal e, se você optar por assessoria, o valor do serviço." },
+      { t: "p", x: "Em alguns tribunais, a Certidão de Objeto e Pé pode ser emitida gratuitamente pelo próprio interessado em processos eletrônicos públicos. Outros tribunais cobram taxa de expedição (custas), exceto para quem tem justiça gratuita deferida nos autos. Se preferir não lidar com o portal do tribunal, você pode contar com assessoria online." },
       { t: "h", x: "Custas do tribunal" },
       { t: "ul", items: [
         "Alguns tribunais emitem gratuitamente certidões processuais.",
         "Outros cobram taxa fixa por certidão ou valor por página.",
         "Beneficiários da gratuidade de justiça são isentos, mediante decisão nos autos.",
       ] },
+      { t: "cta", x: "Prefere resolver sem lidar com guias e sistemas de tribunal? Envie o número do processo, o nome e o CPF da parte: mostramos o resumo do pedido antes do pagamento via Pix." },
       { t: "h", x: "Serviço de assessoria" },
-      { t: "p", x: "Nosso serviço tem valor fixo por quantidade de certidões, com desconto progressivo: quanto mais certidões no mesmo pedido, menor o valor unitário. O valor cobre identificação da vara, protocolo, acompanhamento e entrega digital, e é apresentado na tela de resumo logo após o preenchimento da solicitação, antes de qualquer pagamento." },
+      { t: "p", x: "Nosso serviço tem valor fixo por quantidade de certidões, com desconto progressivo: quanto mais certidões no mesmo pedido, menor o valor unitário. O valor cobre identificação da vara, protocolo, acompanhamento e entrega digital em PDF, e é apresentado na tela de resumo logo após o preenchimento da solicitação, antes de qualquer pagamento via Pix." },
       { t: "cta", x: CTA },
     ],
     faq: [
