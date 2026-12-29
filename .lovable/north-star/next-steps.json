@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "run_id": "01a2c2ec-6c3c-7dc4-86d6-6703b2e89905",
+  "refreshed_at": "2026-12-29T17:53:18.79787489Z",
+  "nudged_at": "2026-12-29T17:45:24.44Z",
+  "title": "Próximos passos para mais certidões entregues",
+  "period": "22 a 29 de dezembro de 2026",
+  "window": {
+    "from": "2026-12-22",
+    "to": "2026-12-29",
+    "visits": 358
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "request-without-case-number",
+      "lane": "drop-off",
+      "title": "Deixar pedir a certidão sem o número do processo",
+      "status": "open",
+      "why": "Das 124 visitas que abriram o formulário, 73 saíram sem digitar o número do processo; 42 enviaram o pedido.",
+      "problem": "Muitos saem do formulário antes de digitar o número do processo",
+      "cause": "A causa provável é que muitos não têm o número de 20 dígitos em mãos, e a única ajuda na tela é um link de e-mail, usado em 7 visitas.",
+      "kind": "feature",
+      "source": "user-behavior",
+      "target": {
+        "metric": "Certidões entregues ao cliente por semana",
+        "window_days": 14
+      },
+      "cta": "Pedir sem o número",
+      "change": "Adicione no formulário a opção de seguir sem o número, com estado e CPF, para enviar o pedido assim.",
+      "message": "Quero que quem não tem o número do processo consiga enviar o pedido na tela de solicitação: 73 das 124 visitas que abriram o formulário saíram sem digitar o número. É o passo request-without-case-number em .lovable/north-star/next-steps.json.",
+      "journey_step": "Digitou o número do processo",
+      "context": "Visitas de 22 a 29/12/2026, sem 22 visitas automáticas de uma rajada às 22h de 28/12: 124 visitas abriram /solicitar; 51 clicaram no campo do número do processo; 44 apertaram \"Solicitar certidão agora\"; 42 chegaram à tela do pedido com o Pix na mesma visita. O link \"Falar com Especialista\" (só e-mail) teve cliques em 7 visitas. Hoje o formulário exige o número completo de cada processo. Regras do projeto: preço nunca em páginas públicas, só na tela do pedido; pagamento só por Pix. O pedido sem número deve seguir para a tela do pedido como os outros e deixar claro para a equipe que o processo precisa ser localizado."
+    },
+    {
+      "id": "reopened-order-deadline",
+      "lane": "polish",
+      "title": "Usar o mesmo prazo de pagamento nos pedidos reabertos",
+      "status": "open",
+      "problem": "Pedidos reabertos deixam de receber lembretes de pagamento",
+      "cause": "Quando o cliente reabre um pedido antigo, o Pix segue valendo, mas o painel mostra Expirado e os lembretes param, então ninguém o lembra de pagar.",
+      "kind": "change",
+      "source": "dreaming",
+      "target": {
+        "metric": "Certidões entregues ao cliente por semana",
+        "window_days": 14
+      },
+      "cta": "Alinhar o prazo dos pedidos",
+      "change": "Faça painel e lembretes seguirem o prazo da tela de pagamento, lembrando o cliente até pagar.",
+      "message": "Quero que o painel e os lembretes de pagamento usem o mesmo prazo que a tela de pagamento mostra para um pedido reaberto, pois hoje ele aparece como Expirado e para de receber lembretes com o Pix ainda valendo. É o passo reopened-order-deadline em .lovable/north-star/next-steps.json.",
+      "context": "Achado 3ZUOEA44KWWSWQ4X. Arquivos: src/lib/admin.ts, src/lib/pedidos.functions.ts, src/lib/pedidos.server.ts, src/lib/recuperacao.server.ts. Correção: compartilhar uma única regra de prazo para pedidos não pagos e dar ao job principal de recuperação as mesmas datas do pedido (reativado_em antes de created_at), mantendo separado o histórico de lembretes. O painel Admin calcula a expiração a partir de created_at, Minha conta usa reativado_em ?? created_at e a recuperação usa data_criacao. Mudança grande: combine o plano com o dono antes."
+    },
+    {
+      "id": "operator-pdf-rule",
+      "lane": "polish",
+      "title": "Mostrar ao operador a mesma regra de PDFs que o sistema aplica",
+      "status": "open",
+      "problem": "Operadores podem travar ao concluir uma certidão que mudou de mãos",
+      "cause": "Quando um pedido passa a outro operador com PDFs já anexados, a tela libera Concluir, mas o sistema recusa, e a entrega da certidão atrasa.",
+      "kind": "change",
+      "source": "dreaming",
+      "target": {
+        "metric": "Certidões entregues ao cliente por semana",
+        "window_days": 14
+      },
+      "cta": "Alinhar a regra de PDFs",
+      "change": "Faça a tela de operação contar os PDFs como o sistema, para Concluir só aparecer quando funciona.",
+      "message": "Quero que a tela de operação mostre e aplique a mesma regra de PDFs que o sistema usa ao anexar e ao concluir, porque um pedido reatribuído pode liberar Concluir e depois ser recusado. É o passo operator-pdf-rule em .lovable/north-star/next-steps.json.",
+      "context": "Achado YSHNTYRIZWR5AS56. Arquivos: drizzle/migrations/0027_operador_pdf_obrigatorio.sql, src/lib/papeis.ts, src/routes/_authenticated/operacao.$id.tsx. Correção: expor às telas do operador as exigências de PDF que o banco aplica, para que os limites mostrados e as verificações na gravação sigam a mesma regra. A tela usa MIN_PDFS_OPERADOR = 1 e MAX_PDFS_OPERADOR = 3 sobre os PDFs do pedido; o banco conta só os PDFs do operador atual desde a atribuição."
+    },
+    {
+      "id": "blog-page-error",
+      "lane": "polish",
+      "title": "Corrigir o erro que aparece ao abrir os artigos do blog",
+      "status": "open",
+      "why": "Um erro do navegador apareceu em 27 visitas, todas em artigos do blog.",
+      "problem": "Artigos do blog dão erro ao carregar para parte dos leitores",
+      "cause": "A causa provável é que o artigo montado no servidor difere do que o navegador monta, e a página é redesenhada ao abrir, o que pode piscar ou travar.",
+      "kind": "change",
+      "source": "user-behavior",
+      "cta": "Corrigir o erro do blog",
+      "change": "Deixe os artigos do blog iguais no servidor e no navegador, para carregarem sem erro e sem piscar.",
+      "message": "Quero corrigir o erro que aparece ao abrir os artigos do blog: ele apareceu em 27 visitas na última semana, todas em artigos. É o passo blog-page-error em .lovable/north-star/next-steps.json.",
+      "context": "De 22 a 29/12/2026, \"Minified React error #418\" (diferença entre o HTML do servidor e o do navegador) em 27 visitas, só em /blog/...; o mais frequente foi /blog/como-emitir-certidao-de-objeto-e-pe (6 visitas). Uma extensão do navegador também pode causar esse erro: confirme no código (datas, horários, números formatados ou valores aleatórios renderizados no servidor) antes de corrigir. Os artigos trazem visitas de busca: das 135 visitas que passaram por páginas de conteúdo, 70 abriram o formulário."
+    }
+  ]
+}
