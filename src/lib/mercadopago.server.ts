@@ -1,4 +1,4 @@
-// Integração Mercado Pago — cobrança Pix dinâmica com QR Code e webhook.
+// Integração Mercado Pago — cobrança Pix dinâmica com QR Code, link de cartão e webhook.
 
 const API_BASE = "https://api.mercadopago.com";
 
@@ -113,6 +113,96 @@ export async function consultarCobranca(paymentId: string) {
     moeda: pagamento.currency_id ?? null,
     paymentId: pagamento.id ? String(pagamento.id) : paymentId,
   };
+}
+
+/** Limite de parcelas oferecido no cartão. */
+export const PARCELAS_MAXIMAS_CARTAO = 3;
+
+export type CheckoutCartao = {
+  preferenceId: string;
+  checkoutUrl: string;
+  expiraEm: string | null;
+};
+
+/**
+ * Cria o checkout de cartão (Checkout Pro) no Mercado Pago.
+ * O Pix continua sendo gerado à parte (Opção 1), por isso o meio "pix"
+ * é excluído aqui para o link ser exclusivamente de cartão, em até 3x.
+ */
+export async function criarCheckoutCartao(pedido: {
+  protocolo: string;
+  email: string;
+  nome?: string;
+  cpf?: string;
+  quantidade: number;
+  valorCentavos: number;
+  sufixoIdempotencia?: string;
+}): Promise<CheckoutCartao> {
+  const expiraEm = new Date(Date.now() + 23 * 60 * 60 * 1000).toISOString();
+
+  // Dados do pagador reduzem a pontuação de risco do antifraude do MP.
+  const partes = (pedido.nome ?? "").trim().split(/\s+/).filter(Boolean);
+  const cpfLimpo = (pedido.cpf ?? "").replace(/\D/g, "");
+  const payer: Record<string, unknown> = {};
+  if (partes.length) {
+    payer.name = partes[0];
+    if (partes.length > 1) payer.surname = partes.slice(1).join(" ");
+  }
+  if (pedido.email) payer.email = pedido.email;
+  if (cpfLimpo.length === 11) payer.identification = { type: "CPF", number: cpfLimpo };
+
+  const res = await fetch(`${API_BASE}/checkout/preferences`, {
+    method: "POST",
+    signal: AbortSignal.timeout(8000),
+    headers: {
+      Authorization: `Bearer ${token()}`,
+      "Content-Type": "application/json",
+      Accept: "application/json",
+      "X-Idempotency-Key": `pref-v3-${pedido.protocolo}${pedido.sufixoIdempotencia ? `-${pedido.sufixoIdempotencia}` : ""}`,
+    },
+    body: JSON.stringify({
+      external_reference: pedido.protocolo,
+      payer,
+      notification_url: `${BASE_URL}/api/public/webhooks/mercadopago`,
+      statement_descriptor: "BRASIL DOCUMENTOS",
+      expires: true,
+      expiration_date_to: expiraEm,
+      payment_methods: {
+        excluded_payment_types: [{ id: "ticket" }, { id: "bank_transfer" }],
+        installments: PARCELAS_MAXIMAS_CARTAO,
+      },
+      back_urls: {
+        success: `${BASE_URL}/pedido/${pedido.protocolo}?pagamento=ok`,
+        pending: `${BASE_URL}/pedido/${pedido.protocolo}`,
+        failure: `${BASE_URL}/pedido/${pedido.protocolo}`,
+      },
+      auto_return: "approved",
+      items: [
+        {
+          id: pedido.protocolo,
+          title:
+            pedido.quantidade > 1
+              ? `${pedido.quantidade} Certidões de Objeto e Pé`
+              : "Certidão de Objeto e Pé",
+          description: `Protocolo ${pedido.protocolo}`,
+          quantity: 1,
+          currency_id: "BRL",
+          unit_price: Number((pedido.valorCentavos / 100).toFixed(2)),
+        },
+      ],
+    }),
+  });
+
+  const texto = await res.text();
+  if (!res.ok) {
+    console.error(`Mercado Pago /checkout/preferences falhou [${res.status}]: ${texto}`);
+    throw new Error(`Mercado Pago respondeu ${res.status}`);
+  }
+  const pref = JSON.parse(texto) as { id?: string; init_point?: string };
+  if (!pref.id || !pref.init_point) {
+    throw new Error("Mercado Pago não retornou o link de checkout");
+  }
+  return { preferenceId: pref.id, checkoutUrl: pref.init_point, expiraEm };
 }
 
 /** Pesquisa por protocolo sem criar ou alterar pagamentos. */

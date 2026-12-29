@@ -91,6 +91,8 @@ function montar(row: {
   pix_qrcode_url?: string | null;
   stripe_session_id?: string | null;
   checkout_url?: string | null;
+  /** Validade do link de cartão (checkout_url). */
+  pix_expira_em?: string | null;
   pago_em?: string | null;
   mercadopago_payment_id?: string | null;
   mercadopago_status?: string | null;
@@ -123,8 +125,11 @@ function montar(row: {
     status: row.status,
     criadoEm: row.created_at,
     pixQrCodeUrl: row.pix_qrcode_url ?? null,
-    // Somente Pix: links de cartão antigos nunca são exibidos.
-    checkoutUrl: null,
+    // Link de cartão só aparece enquanto o pedido aguarda pagamento e o link está válido.
+    checkoutUrl:
+      row.status === "aguardando_pagamento" && linkCartaoVigente(row.checkout_url, row.pix_expira_em)
+        ? (row.checkout_url ?? null)
+        : null,
     pagoEm: row.pago_em ?? null,
     reativadoEm: row.reativado_em ?? null,
     ofertaExpiraEm: row.oferta_expira_em ?? null,
@@ -493,9 +498,68 @@ function sufixoCobranca(row: PedidoRow & { cobranca_renovada_em?: string | null 
   return partes.length ? partes.join("-") : undefined;
 }
 
-/** Gera a cobrança do pedido. O recebimento é somente por Pix: nenhum link de cartão é criado. */
+/** True quando o link de cartão existe e ainda não venceu. Links sem validade conhecida são tratados como vencidos. */
+export function linkCartaoVigente(
+  checkoutUrl: string | null | undefined,
+  expiraEm: string | null | undefined,
+  agora = Date.now(),
+): boolean {
+  if (!checkoutUrl || !expiraEm) return false;
+  const expira = new Date(expiraEm).getTime();
+  return Number.isFinite(expira) && expira > agora;
+}
+
+/** Cria (ou renova, quando vencido) o link de pagamento com cartão em até 3x no Mercado Pago. */
+async function gerarCheckoutCartaoMercadoPago(row: PedidoRow): Promise<PedidoRow> {
+  if (row.status !== "aguardando_pagamento") return row;
+  if (linkCartaoVigente(row.checkout_url, row.pix_expira_em)) return row;
+  const { temMercadoPago, criarCheckoutCartao } = await import("./mercadopago.server");
+  if (!temMercadoPago()) return row;
+
+  try {
+    // Chave por tentativa: muda quando o Pix é renovado e quando um link vencido é trocado.
+    const sufixo = [
+      row.mercadopago_payment_id ?? sufixoCobranca(row),
+      row.pix_expira_em ? `r${new Date(row.pix_expira_em).getTime()}` : undefined,
+    ]
+      .filter(Boolean)
+      .join("-");
+    const cobranca = await criarCheckoutCartao({
+      protocolo: row.protocolo,
+      email: row.email,
+      ...(row.nome_parte ? { nome: row.nome_parte } : {}),
+      cpf: row.cpf,
+      quantidade: row.quantidade ?? 1,
+      valorCentavos: row.valor_centavos,
+      ...(sufixo ? { sufixoIdempotencia: sufixo } : {}),
+    });
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const base = supabaseAdmin
+      .from("pedidos")
+      .update({
+        checkout_url: cobranca.checkoutUrl,
+        pix_expira_em: cobranca.expiraEm,
+      })
+      .eq("protocolo", row.protocolo)
+      .eq("status", "aguardando_pagamento");
+    // Só troca o link que foi lido: duas aberturas simultâneas não se sobrescrevem.
+    const { data: atualizado } = await (row.checkout_url
+      ? base.eq("checkout_url", row.checkout_url)
+      : base.is("checkout_url", null)
+    )
+      .select("*")
+      .maybeSingle();
+    return (atualizado as PedidoRow) ?? row;
+  } catch (e) {
+    console.error("Falha ao criar checkout de cartão no Mercado Pago", e);
+    return row;
+  }
+}
+
+/** Gera as cobranças do pedido: Pix e link de cartão em até 3x (Mercado Pago). */
 export async function gerarCobranca(entrada: PedidoRow): Promise<PedidoRow> {
-  return gerarCobrancaMercadoPago(entrada);
+  const comPix = await gerarCobrancaMercadoPago(entrada);
+  return gerarCheckoutCartaoMercadoPago(comPix);
 }
 
 

@@ -29,16 +29,16 @@ export const Route = createFileRoute("/pedido/$protocolo")({
   component: PedidoPage,
   head: () => ({
     meta: [
-      { title: "Pedido e pagamento Pix | Certidão de Objeto e Pé" },
+      { title: "Pedido e pagamento | Certidão de Objeto e Pé" },
       {
         name: "description",
         content:
-          "Acompanhe o resumo do seu pedido de Certidão de Objeto e Pé e pague com Pix copia e cola ou QR Code.",
+          "Acompanhe o resumo do seu pedido de Certidão de Objeto e Pé e pague com Pix ou em até 3x no cartão.",
       },
-      { property: "og:title", content: "Pedido e pagamento Pix | Certidão de Objeto e Pé" },
+      { property: "og:title", content: "Pedido e pagamento | Certidão de Objeto e Pé" },
       {
         property: "og:description",
-        content: "Resumo do pedido, número de protocolo e pagamento por Pix.",
+        content: "Resumo do pedido, número de protocolo e pagamento por Pix ou cartão.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -365,12 +365,12 @@ function PedidoPage() {
                   )}
                   <p className="text-sm font-semibold">
                     {data.reativadoEm
-                      ? "Conclua o pagamento por Pix para iniciar a emissão do seu documento."
+                      ? "Conclua o pagamento por Pix ou em até 3x no cartão para iniciar a emissão do seu documento."
                       : "Sua solicitação está salva — falta só o pagamento para entrar na fila de emissão."}
                   </p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    Pedidos pagos entram na fila na ordem de confirmação. O pagamento é
-                    feito por Pix.
+                    Pedidos pagos entram na fila na ordem de confirmação. Pague por Pix ou
+                    em até 3x no cartão de crédito, como preferir.
                   </p>
                   <a
                     href={`mailto:${EMAIL_CONTATO}?subject=${encodeURIComponent(`Pedido ${data.protocolo}`)}`}
@@ -446,6 +446,29 @@ function PedidoPage() {
                   )}
                 </div>
 
+
+                {data.checkoutUrl && (
+                  <div className="mt-6 rounded-2xl border border-input p-5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Outra opção
+                    </span>
+                    <h3 className="mt-2 text-base font-bold">Cartão de crédito em até 3x</h3>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      Parcele em até 3 vezes em ambiente seguro do Mercado Pago. As condições das
+                      parcelas aparecem antes de você confirmar. A confirmação é automática: assim
+                      que o pagamento for aprovado, esta página muda para “Pagamento confirmado”.
+                    </p>
+                    <a
+                      href={data.checkoutUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackPaymentStart(data.protocolo, "cartao", data.valorCentavos)}
+                      className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-primary px-5 py-3 text-sm font-bold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
+                    >
+                      Pagar em até 3x no cartão
+                    </a>
+                  </div>
+                )}
 
                 <SelosPagamento className="mt-6" />
 

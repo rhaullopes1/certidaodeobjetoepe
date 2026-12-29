@@ -192,6 +192,13 @@ function MinhaConta() {
                 <article key={p.protocolo} className="card-premium p-6">
                   <CabecalhoPedido pedido={p} />
                   <BlocoPix pedido={p} />
+                  <Link
+                    to="/pedido/$protocolo"
+                    params={{ protocolo: p.protocolo }}
+                    className="mt-4 inline-flex w-full items-center justify-center rounded-full border border-input px-5 py-3 text-sm font-semibold transition-colors hover:bg-secondary"
+                  >
+                    Pagar em até 3x no cartão
+                  </Link>
                 </article>
               ))}
             </div>

@@ -13,20 +13,20 @@ interface Props {
 const Email = ({ nome, protocolo, processo, valor, url }: Props) => (
   <Html lang="pt-BR" dir="ltr">
     <Head />
-    <Preview>{`Seu pedido ${protocolo ?? ''} continua salvo — conclua pelo Pix`}</Preview>
+    <Preview>{`Seu pedido ${protocolo ?? ''} continua salvo — Pix ou até 3x no cartão`}</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={brand}>Certidão de Objeto e Pé</Text>
         <Heading style={h1}>{nome ? `${nome}, seu pedido continua salvo` : 'Seu pedido continua salvo'}</Heading>
         <Text style={text}>
           Você havia solicitado a Certidão de Objeto e Pé do seu processo, mas o pagamento não foi
-          concluído. Seu pedido continua salvo e você pode concluir agora mesmo pelo Pix.
+          concluído. Seu pedido continua salvo e você pode concluir agora mesmo por Pix ou em até 3x no cartão.
         </Text>
         <Section style={box}>
           <Text style={label}>Protocolo</Text>
           <Text style={value}>{protocolo ?? '—'}</Text>
           {processo ? (<><Text style={label}>Processo</Text><Text style={value}>{processo}</Text></>) : null}
-          {valor ? (<><Text style={label}>Valor</Text><Text style={value}>{valor} no Pix</Text></>) : null}
+          {valor ? (<><Text style={label}>Valor</Text><Text style={value}>{valor} — Pix ou até 3x no cartão</Text></>) : null}
         </Section>
         {url ? (
           <Section style={{ textAlign: 'center' as const, margin: '20px 0' }}>
